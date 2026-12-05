@@ -235,7 +235,7 @@ export const VARIANTS = {
       headline: 'Desarrollador backend | Automatización de procesos y datos',
       stackLine: 'Python · PostgreSQL · SQL · Docker · APIs REST · Linux',
       summary: [
-        'Desarrollador backend centrado en procesos por lotes, integraciones y automatización, sobre PostgreSQL. Llevé a producción una tubería mensual en Python que ejecuta un modelo de riesgo sin intervención manual, y trabajo en APIs REST, optimización de consultas y despliegue con Docker y GitHub Actions sobre Linux. Tengo experiencia de producción en una fintech de crédito y en proyectos freelance para pequeños comercios.',
+        'Desarrollador backend centrado en procesos por lotes, integraciones y automatización, sobre PostgreSQL. Llevé a producción una tubería mensual en Python sin intervención manual y normalicé una tabla plana de 159 columnas en un modelo relacional. Trabajo en APIs REST, optimización de consultas y despliegue con Docker y GitHub Actions. Experiencia de producción en una fintech de crédito y como freelance.',
       ],
       skillOrder: ['Bases de datos', 'Backend', 'Infraestructura y nube', 'Automatización e IA', 'Proceso'],
     },
@@ -243,7 +243,7 @@ export const VARIANTS = {
       headline: 'Backend Developer | Process automation and data',
       stackLine: 'Python · PostgreSQL · SQL · Docker · REST APIs · Linux',
       summary: [
-        'Backend developer focused on batch processing, integrations and automation, on PostgreSQL. I took a monthly Python pipeline to production that runs a risk model with no manual step, and I work on REST APIs, query optimisation and deployment with Docker and GitHub Actions on Linux. My production experience comes from a credit fintech and from freelance projects for small businesses.',
+        'Backend developer focused on batch processing, integrations and automation, on PostgreSQL. I took a monthly Python pipeline to production with no manual step and normalised a flat 159-column table into a relational model. I work on REST APIs, query optimisation and deployment with Docker and GitHub Actions. Production experience at a credit fintech and as a freelancer.',
       ],
       skillOrder: ['Databases', 'Backend', 'Infrastructure and cloud', 'Automation & AI', 'Process'],
     },
