@@ -2,16 +2,20 @@ import { useEffect, useRef, useState } from 'react';
 import { useContent } from '../i18n/LanguageProvider';
 import { guardar, leer } from '../lib/almacen';
 import { track } from '../lib/analytics';
-import { Chat } from './Chat';
+import { EVENTO_AGENTE, type PeticionAgente } from '../lib/agente';
+import { Chat, type Pregunta } from './Chat';
 
 const CLAVE_LLAMADA = 'wm.chat-llamada';
 const RETIRO = 7000;
+const ZONAS_PROPIAS = '#agente, .pie';
 
 export function ChatLanzador({ listo }: { listo: boolean }) {
+  const [pregunta, setPregunta] = useState<Pregunta | undefined>(undefined);
   const { ui } = useContent();
   const [abierto, setAbierto] = useState(false);
   const [montado, setMontado] = useState(false);
   const [llamando, setLlamando] = useState(false);
+  const [estorba, setEstorba] = useState(false);
   const lanzador = useRef<HTMLButtonElement>(null);
   const reloj = useRef<number | undefined>(undefined);
 
@@ -24,6 +28,30 @@ export function ChatLanzador({ listo }: { listo: boolean }) {
     reloj.current = window.setTimeout(() => setLlamando(false), RETIRO);
     return () => clearTimeout(reloj.current);
   }, [listo, abierto]);
+
+  useEffect(() => {
+    if (!llamando) return;
+    const alDesplazar = () => {
+      if (window.scrollY > window.innerHeight * 0.4) setLlamando(false);
+    };
+    window.addEventListener('scroll', alDesplazar, { passive: true });
+    return () => window.removeEventListener('scroll', alDesplazar);
+  }, [llamando]);
+
+  useEffect(() => {
+    const zonas = [...document.querySelectorAll(ZONAS_PROPIAS)];
+    if (!zonas.length) return;
+    const vistas = new Set<Element>();
+    const vigia = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) vistas.add(e.target);
+        else vistas.delete(e.target);
+      }
+      setEstorba(vistas.size > 0);
+    });
+    zonas.forEach((z) => vigia.observe(z));
+    return () => vigia.disconnect();
+  }, []);
 
   function callar() {
     clearTimeout(reloj.current);
@@ -41,6 +69,19 @@ export function ChatLanzador({ listo }: { listo: boolean }) {
       return !estaba;
     });
   }
+
+  useEffect(() => {
+    const alPedir = (evento: Event) => {
+      const { texto } = (evento as CustomEvent<PeticionAgente>).detail ?? {};
+      callar();
+      track('chat-abierto', { origen: texto ? 'pagina-pregunta' : 'pagina' });
+      setMontado(true);
+      setAbierto(true);
+      if (texto) setPregunta((previa) => ({ texto, n: (previa?.n ?? 0) + 1 }));
+    };
+    window.addEventListener(EVENTO_AGENTE, alPedir);
+    return () => window.removeEventListener(EVENTO_AGENTE, alPedir);
+  }, []);
 
   function cerrar() {
     setAbierto(false);
@@ -70,7 +111,7 @@ export function ChatLanzador({ listo }: { listo: boolean }) {
               </svg>
             </button>
           </div>
-          <Chat enfocar={abierto} />
+          <Chat enfocar={abierto} pregunta={pregunta} />
         </div>
       )}
 
@@ -86,7 +127,7 @@ export function ChatLanzador({ listo }: { listo: boolean }) {
       <button
         ref={lanzador}
         type="button"
-        className={llamando ? 'lanzador is-llamando' : 'lanzador'}
+        className={['lanzador', llamando && 'is-llamando', estorba && !abierto && 'is-retirado'].filter(Boolean).join(' ')}
         onClick={conmutar}
         aria-expanded={abierto}
       >
@@ -99,7 +140,7 @@ export function ChatLanzador({ listo }: { listo: boolean }) {
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
           <path d="M4 5h16v11H9l-5 4V5z" />
         </svg>
-        {ui.chat.launcher}
+        <span className="lanzador__texto">{ui.chat.launcher}</span>
       </button>
     </>
   );

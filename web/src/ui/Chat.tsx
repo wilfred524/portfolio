@@ -13,7 +13,12 @@ function sinMarcas(texto: string): string {
     .replace(/^#{1,6}\s+/gm, '');
 }
 
-export function Chat({ enfocar }: { enfocar: boolean }) {
+export interface Pregunta {
+  texto: string;
+  n: number;
+}
+
+export function Chat({ enfocar, pregunta }: { enfocar: boolean; pregunta?: Pregunta }) {
   const { ui } = useContent();
   const [mensajes, setMensajes] = useState<ChatMessage[]>([]);
   const [entrada, setEntrada] = useState('');
@@ -45,7 +50,17 @@ export function Chat({ enfocar }: { enfocar: boolean }) {
 
   async function enviar(evento: React.FormEvent) {
     evento.preventDefault();
-    const texto = entrada.trim();
+    await preguntar(entrada.trim());
+  }
+
+  const pendiente = useRef<Pregunta | undefined>(undefined);
+  useEffect(() => {
+    if (!pregunta || pendiente.current?.n === pregunta.n) return;
+    pendiente.current = pregunta;
+    void preguntar(pregunta.texto.trim());
+  });
+
+  async function preguntar(texto: string) {
     if (!texto || enCurso) return;
 
     const historial: ChatMessage[] = [...mensajes, { role: 'user', content: texto }];
