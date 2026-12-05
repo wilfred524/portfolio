@@ -23,7 +23,6 @@ export interface ProjectItem {
   brief?: string;
   tags: string[];
   url?: string;
-  diagram?: string;
 }
 
 export interface ProjectGroup {
@@ -47,43 +46,6 @@ export interface SkillGroup {
 }
 
 export interface UiStrings {
-  sections: {
-    experience: string;
-    skills: string;
-    contact: string;
-    colophon: string;
-    profile: string;
-  };
-  blocks: { problem: string; hard: string; result: string };
-  project: {
-    open: string;
-    close: string;
-    metrics: string;
-    stack: string;
-    visit: string;
-    diagram: string;
-    diagramHint: string;
-    diagramOpen: string;
-  };
-  viewCode: string;
-  planes: {
-    ariaLabel: string;
-    previous: string;
-    next: string;
-    threshold: string;
-    context: string;
-    data: string;
-    platform: string;
-    own: string;
-    stack: string;
-    contact: string;
-    enter: string;
-    skipToWork: string;
-    documentMode: string;
-    observatoryMode: string;
-    skipToContent: string;
-    position: string;
-  };
   chat: {
     title: string;
     intro: string;
@@ -236,18 +198,13 @@ export interface SiteCopy {
 export interface Profile {
   name: string;
   role: string;
-  stack: string;
   credential: string;
-  availability: string;
-  trajectory: string;
-  heroSlogan: { start: string; link: string; end: string };
   location: string;
   email: string;
   phone: string;
   repoUrl: string;
   siteUrl: string;
   cv: { label: string; url: string };
-  colophon: string;
   facts: Fact[];
   skillGroups: SkillGroup[];
   employments: Employment[];

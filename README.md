@@ -4,10 +4,9 @@ Sitio personal de presentación con un **agente conversacional propio** que resp
 sobre la trayectoria y las decisiones detrás de cada proyecto, y que puede agendar una
 llamada contra el calendario real.
 
-Una sola pantalla, sin scroll y sin una sola imagen: el contenido se recorre por siete
-planos, y lo único que se mueve es un campo de partículas en canvas 2D —escrito sin
-librería de animación— que muestrea la tipografía del propio documento para formar el
-titular de cada plano y lo deshace al cambiar de vista.
+Una página con scroll, en tema claro y oscuro y sin una sola imagen: tres casos se
+cuentan paso a paso mientras su diagrama SVG se construye al ritmo de la lectura, y las
+secciones con cuadrícula llevan haces animados en canvas 2D, sin librería de animación.
 
 ## Destacados técnicos
 
@@ -17,17 +16,16 @@ titular de cada plano y lo deshace al cambiar de vista.
 - **Toda integración se degrada sola** — si falta una credencial, esa pieza se apaga y
   el chat sigue funcionando. Agendar, además, va detrás de su propio interruptor: es la
   única acción con efectos fuera del chat.
-- **Los titulares los forman las partículas** — el campo muestrea el elemento del DOM que
-  va a quedar debajo, renglón a renglón y con su `letter-spacing`, así que las estrellas
-  dibujan las letras de verdad y no una silueta aproximada.
-- **El fondo cuesta lo que se ve** — el cielo vive en su propio lienzo y se repinta diez
-  veces por segundo, porque gira 0,2 px por fotograma; nada de lo que corre por fotograma
-  reserva memoria.
+- **Diagramas que siguen la lectura** — cada caso marca su paso activo según el scroll;
+  el diagrama, centrado en pantalla, muestra solo ese paso, y las chispas recorren los
+  tramos entre cajas sin cruzar nunca un texto.
+- **El fondo cuesta lo que se ve** — un solo lienzo del tamaño de la ventana pinta los
+  haces de las secciones visibles, alineados con la cuadrícula CSS del fondo.
 - **Un solo origen para el contenido** — web y CV se generan del mismo archivo de perfil,
   en dos idiomas, con `satisfies Profile` para que a ninguno le falte una clave.
-- **Accesible y responsive** — foco gestionado y anuncio al cambiar de plano, contraste
-  medido sobre el campo de partículas, y un modo documento que apaga la coreografía y apila
-  el contenido con scroll para buscar, imprimir o para `prefers-reduced-motion`.
+- **Accesible** — 0 incumplimientos de axe (WCAG 2.2 AA) en los dos temas e idiomas,
+  recorrido completo con teclado, contraste medido en cada fondo, y con
+  `prefers-reduced-motion` no queda nada animado.
 
 ## Stack
 

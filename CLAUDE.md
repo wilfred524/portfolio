@@ -5,13 +5,13 @@
 
 ## Qué es
 
-Sitio personal de presentación: **una sola pantalla sin scroll**, recorrida por siete
-planos sobre un campo de partículas en canvas. Monorepo: frontend TypeScript, **backend
-Python** (FastAPI en Vercel) con un agente de IA que conversa con el visitante y le
-agenda llamadas. **Idioma de trabajo: español.**
+Sitio personal de presentación: **una página con scroll** en tema claro y oscuro, con
+tres casos contados paso a paso junto a su diagrama y cuadrículas con haces animados.
+Monorepo: frontend TypeScript, **backend Python** (FastAPI en Vercel) con un agente de IA
+que conversa con el visitante y le agenda llamadas. **Idioma de trabajo: español.**
 
-El objetivo es que un evaluador técnico entienda en tres o cuatro planos qué se ha
-construido, en qué dominio y desde cuándo. La reconstrucción del sistema Henry que había
+El objetivo es que un evaluador técnico entienda en pocas secciones qué se ha
+construido y cómo, sin conocer el negocio. La reconstrucción del sistema Henry que había
 antes se retiró entera.
 
 ## Dos repositorios
@@ -36,11 +36,12 @@ el contexto del agente por `tools/publicar/_context-ejemplo/`. Un documento nuev
   el código dice qué hace. Única excepción: el aviso que evita una regresión concreta
   (un acoplamiento que no se ve desde el archivo que se edita, un valor medido que
   alguien revertiría). Detalle en [`docs/conventions.md`](docs/conventions.md).
-- **Contraste mínimo 4,5:1** para todo texto bajo 24 px, comprobado sobre el campo de
-  partículas y no solo sobre el fondo liso. Legibilidad por encima de gracia.
+- **Contraste mínimo 4,5:1** para todo texto bajo 24 px, en los dos temas y sobre cada
+  fondo de sección (también las tarjetas de vidrio). Legibilidad por encima de gracia.
 - **Todo texto/contenido** vive en `web/src/content/profile.es.ts` y `profile.en.ts`
-  —incluidos los textos de interfaz, en su bloque `ui`—. Ningún componente hardcodea
-  copy. Ambos declaran `satisfies Profile` (`content/types.ts`): si a un idioma le falta
+  —el copy de la página en su bloque `site`, los textos del chat en `ui`; el resto es del
+  CV—. **Sin jerga del negocio en la página** (ver `docs/sitio.md`). Ningún componente
+  hardcodea copy. Ambos declaran `satisfies Profile` (`content/types.ts`): si a un idioma le falta
   una clave, `typecheck` falla. **El idioma por defecto es el inglés.**
 - **Separación frontend/backend estricta**: el frontend solo llama al backend por
   `web/src/lib/api.ts` (tipado con `@portfolio/shared`). Secretos solo en `api/.env`.
@@ -63,7 +64,7 @@ el contexto del agente por `tools/publicar/_context-ejemplo/`. Un documento nuev
 | Necesitas… | Lee |
 |---|---|
 | Estructura del repo, workspaces, comandos | [`docs/architecture.md`](docs/architecture.md) |
-| **Cómo funciona la superficie: planos, motor de partículas, capas, velo, rendimiento** | [`docs/observatorio.md`](docs/observatorio.md) |
+| **Cómo está hecha la página: secciones, temas, haces, casos por pasos, chat** | [`docs/sitio.md`](docs/sitio.md) |
 | Config de Vercel y errores ya resueltos | [`docs/deployment.md`](docs/deployment.md) |
 | **Obtener y conectar todas las credenciales, en orden** | [`docs/puesta-en-marcha.md`](docs/puesta-en-marcha.md) |
 | Credenciales de Google (Calendar y Sheets), en detalle | [`docs/credenciales-google.md`](docs/credenciales-google.md) |

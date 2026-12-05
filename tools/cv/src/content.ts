@@ -73,7 +73,7 @@ export const TEXT = {
       'rules-engine': [
         'Modelé los datos y traduje las reglas de negocio a un esquema de políticas en PostgreSQL: elegibilidad, embargos, límites de plazo y requisitos laborales y financieros por pagaduría. El área de negocio ajusta parámetros sin desplegar código.',
         'Implementé la evaluación completa: cálculo de capacidad de endeudamiento según la Ley 1527 (libranzas) y la Ley 50 para activos y pensionados, criterios de decisión, reglas especiales y reevaluación de solicitudes.',
-        'Construí el portal público de solicitudes con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Adapté sus peticiones a la API REST de envío, que construyó un compañero.',
+        'Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío, que creó un compañero.',
       ],
       esignature: [
         'Construí desde cero el módulo de firma electrónica que sustituyó a uno legacy en desuso: un documento de 24 páginas que se llenaba a mano ahora se genera desde plantillas, una por producto.',
@@ -84,9 +84,11 @@ export const TEXT = {
         'Llevé a producción como proceso ETL en Python un modelo de riesgo que vivía en un script del área de riesgo: contenedor Docker con cron mensual que extrae de PostgreSQL, puntúa y guarda los resultados.',
         'Procesé más de 320.000 personas distintas por corrida, con carga en bloques de 5.000, proceso idempotente y reanudable, y descarte de filas inválidas sin abortar la carga.',
       ],
+      normalization: [
+        'Normalicé una tabla plana de 159 columnas en un modelo relacional: 137 columnas descartadas, cada una con su motivo, miles de códigos agrupados en un catálogo único con expresiones regulares, IA y revisión manual, y tres fuentes reunidas en una tabla. Análisis, modelo y scripts de migración propios.',
+      ],
       'query-optimization': [
-        'Reduje de 20-30 a 3-6 segundos una consulta que cruzaba varias tablas y eliminé los timeouts que dejaban inservible su pantalla con volúmenes altos.',
-        'Apliqué filtros previos para que el cruce no partiera del conjunto completo, creé índices sobre los campos usados en cruces y filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.',
+        'Reduje de 39 a 5 segundos, en el caso medido, una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.',
       ],
       'access-control': [
         'Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes al esquema nuevo sin interrumpir la operación.',
@@ -102,7 +104,7 @@ export const TEXT = {
         'Validé cada módulo antes del siguiente, con code review del líder técnico en cada entrega, durante tres meses.',
       ],
       infrastructure: [
-        'Dockericé la aplicación, que corría de forma nativa sobre la máquina, y la desplegué en una instancia nueva de GCP con nginx como proxy inverso entre los contenedores y el host.',
+        'Aproveché la actualización del sistema operativo de la máquina virtual de GCP para dockerizar la aplicación, que se instalaba directamente sobre el sistema, y la desplegué en una instancia nueva con nginx como proxy inverso.',
         'Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio.',
         'Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis de seguridad con Snyk y Gitleaks.',
       ],
@@ -110,7 +112,7 @@ export const TEXT = {
         'Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real.',
         'Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS).',
         'Diseñé el modo sin conexión: las operaciones se guardan en una cola local y se envían en orden al volver la red, sin duplicarse.',
-        'Aplico las migraciones de esquema en producción con respaldo previo y verificación de cada saldo antes y después, sin alterar ninguno.',
+        'Aplico las migraciones en producción con respaldo previo y cada saldo verificado antes y después.',
       ],
       'cristal-lumired': [
         'Convertí la planilla de Excel con que el cliente calculaba sus precios en un cotizador web. Extraje cada fórmula a datos, y el motor en Python reproduce las 898 celdas del original, contrastadas una a una con pruebas automáticas.',
@@ -142,7 +144,7 @@ export const TEXT = {
       'rules-engine': [
         'Modelled the data and translated business policy into a rules schema in PostgreSQL: eligibility, garnishments, term limits, and employment and financial requirements per payer. The business team now adjusts parameters without a deployment.',
         'Implemented the full evaluation logic: borrowing-capacity calculation under Law 1527 (payroll-deduction lending) and Law 50 for active employees and pensioners, decision criteria, special rules, and application re-evaluation.',
-        'Built the public application portal with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Adapted its requests to the submission REST API, which a colleague built.',
+        'Built the public application portal and the parameters module, with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Extended the submission REST API, which a colleague created.',
       ],
       esignature: [
         'Built the electronic signature module from scratch, replacing a disused legacy one: a 24-page document once filled in by hand is now generated from templates, one per product.',
@@ -153,9 +155,11 @@ export const TEXT = {
         'Took a risk model living in a script owned by the risk team to production as a Python ETL job: a Docker container on a monthly cron that extracts from PostgreSQL, scores and stores the results.',
         'Processed over 320,000 distinct people per run, loading in batches of 5,000, with an idempotent and resumable process and invalid-row handling that does not abort the load.',
       ],
+      normalization: [
+        'Normalised a flat 159-column table into a relational model: 137 columns discarded, each with its reason, thousands of codes grouped into a single catalogue with regular expressions, AI and manual review, and three sources merged into one table. Analysis, model and migration scripts are my own.',
+      ],
       'query-optimization': [
-        'Cut a multi-table query from 20-30 seconds down to 3-6, removing the timeouts that made the screen depending on it unusable under high volume.',
-        'Applied filters upfront so the join would not start from the full set, added indexes on the fields used in joins and filters, and paginated the response so the page stopped loading everything at once.',
+        'Cut a heavy query that processed all the data before responding from 39 to 5 seconds in the measured case: limited the scope before querying, added indexes for joins and filters and paginated the response.',
       ],
       'access-control': [
         'Built the platform permission tree across 17 modules, with permissions down to the option and sub-process level, locked down every route, and migrated existing users and roles to the new schema without interrupting operations.',
@@ -166,7 +170,7 @@ export const TEXT = {
         'Validated each module before the next, with code review by the tech lead on every delivery, over three months.',
       ],
       infrastructure: [
-        'Containerised the application with Docker, which had been running natively on the machine, and deployed it on a new GCP instance with nginx as a reverse proxy between the containers and the host.',
+        'Used an operating system upgrade on the GCP virtual machine to containerise the application, which had been installed directly on the system, and deployed it on a new instance with nginx as a reverse proxy.',
         'Migrated in parallel: validated the new instance while the old one was still in production, configured DNS and issued certificates with Certbot until it ran fully over HTTPS, with no downtime.',
         'Worked on the GitHub Actions workflows: deployment over SSH and security scanning with Snyk and Gitleaks.',
       ],
@@ -174,7 +178,7 @@ export const TEXT = {
         'I build Gestienda, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client.',
         'Moved the balance, credit limit and stock rules into PostgreSQL: a trigger computes the balance, the ledger is insert only and each business can only reach its own data (RLS).',
         'Designed the offline mode: operations are saved in a local queue and sent in order when the network returns, without duplicates.',
-        'I apply schema migrations in production with a prior backup and every balance checked before and after, with none altered.',
+        'I apply production migrations with a prior backup and every balance checked before and after.',
       ],
       'cristal-lumired': [
         'Turned the Excel workbook the client used to price their work into a web quoter. Extracted every formula into data, and the Python engine reproduces the 898 cells of the original, each one checked by automated tests.',

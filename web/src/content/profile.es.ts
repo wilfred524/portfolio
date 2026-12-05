@@ -6,20 +6,14 @@ export const es = {
 
   name: 'Wilfred Morales',
   role: 'Desarrollador backend',
-  stack: 'PHP · Laravel · PostgreSQL · Python',
   credential:
     'Lógica de negocio configurable, integraciones con servicios externos y procesos por lotes, en producción.',
-  availability: 'Desarrollador backend freelance · Abierto a empleo o contratos, en remoto o en Bogotá',
-  trajectory: 'Bogotá, Colombia · Remoto, híbrido o presencial (GMT-5)',
-  heroSlogan: { start: 'Ideas', link: 'hechas', end: 'Producto' },
   location: 'Bogotá, Colombia',
   email: 'wilfred3019@gmail.com',
   phone: '+57 322 310 3476',
   repoUrl: 'https://github.com/wilfred524/portfolio',
   siteUrl: 'https://portfolio-wilfred524.vercel.app',
   cv: { label: 'Descargar CV', url: '/Wilfred-Morales-Desarrollador-Backend.pdf' },
-  colophon:
-    'React y TypeScript, sin librería de animación: el campo de partículas es canvas 2D y muestrea la tipografía del propio documento para formar cada titular. Un único archivo de perfil surte la página, el CV en PDF y lo que el asistente sabe. El asistente corre en Python sobre funciones serverless. El código está público.',
   facts: [
     {
       id: 'education',
@@ -118,8 +112,6 @@ export const es = {
     {
       id: 'freelance',
       employer: 'Freelance',
-      tagline:
-        'Desarrollo por encargo, en remoto.',
       role: 'Desarrollador backend',
       period: 'Ago 2026 – actualidad',
       mode: 'Remoto',
@@ -128,7 +120,7 @@ export const es = {
       id: 'gaf',
       employer: 'GAF Technology Solutions',
       tagline:
-        'Fintech de crédito por libranza. Equipo de tecnología de 4 personas. Flujo con Git por ramas y pull requests, en sprints (Scrum). Además del backend, construí el frontend de mis módulos en Vue.js e Inertia.js, y casi todo el de CK Comercializadora, empresa del mismo grupo.',
+        'Fintech de crédito por libranza. Equipo de tecnología de 4 personas. Además del backend, construí el frontend de mis módulos en Vue.js e Inertia.js, y casi todo el de CK Comercializadora, empresa del mismo grupo.',
       role: 'Desarrollador backend',
       period: 'Oct 2025 – Jul 2026',
       mode: 'Contrato por obra o labor · Remoto, Colombia',
@@ -141,7 +133,6 @@ export const es = {
       items: [
         {
           id: 'rules-engine',
-          diagram: 'rules-engine.html',
           title: 'Motor de reglas de crédito',
           summary:
             'Las políticas de crédito viven como datos en PostgreSQL, no como código: negocio ajusta un límite de plazo sin esperar un despliegue.',
@@ -151,13 +142,12 @@ export const es = {
             hard:
               'Modelé los datos y traduje las reglas de negocio a un esquema de políticas en PostgreSQL (elegibilidad, embargos, límites de plazo, requisitos laborales y financieros por pagaduría), de modo que el código no sabe cuáles son las reglas, solo cómo aplicarlas. Sobre esa base implementé la evaluación completa: cálculo de capacidad de endeudamiento según la Ley 1527 (libranzas) y la Ley 50 para activos y pensionados, criterios de decisión, reglas especiales, reevaluación de solicitudes y las validaciones de front-end y back-end.',
             result:
-              'El área de negocio ajusta parámetros sin tocar código ni esperar despliegue, y cada solicitud queda trazada al asesor que la originó. La API REST de envío la construyó un compañero; reestructuré el cuerpo de sus peticiones varias veces conforme cambiaba el modelo.',
+              'El área de negocio ajusta parámetros desde un módulo de GAF que también construí, sin tocar código ni esperar despliegue, y cada solicitud queda trazada al asesor que la originó. El formulario de solicitud también es mío. La API REST de envío la creó un compañero; yo la hice crecer con el modelo: cambié el cuerpo de sus peticiones y añadí parámetros conforme cambiaban las reglas.',
           },
           tags: ['Laravel', 'Vue.js', 'Inertia.js', 'PostgreSQL'],
         },
         {
           id: 'scoring',
-          diagram: 'scoring.html',
           title: 'Proceso mensual de puntaje crediticio',
           summary:
             'Un contenedor con cron mensual saca los datos de PostgreSQL, ejecuta el modelo de riesgo y carga los resultados sin intervención manual.',
@@ -176,28 +166,33 @@ export const es = {
           tags: ['Python', 'PostgreSQL', 'Docker', 'Laravel'],
         },
         {
+          id: 'normalization',
+          title: 'Normalización de la base de datos',
+          summary:
+            'Una tabla plana de 159 columnas convertida en un modelo relacional, con un catálogo único de conceptos y sin datos repetidos.',
+          metrics: [{ value: '137', label: 'columnas descartadas, de 159' }],
+          brief:
+            'Revisé cada columna de una tabla plana de 159 y le di un destino justificado: 137 no pasaron al modelo nuevo. Agrupé miles de códigos con descripciones distintas en un catálogo único, con expresiones regulares e IA y revisión manual de cada agrupación, y reuní tres fuentes de movimientos en una sola tabla enlazada por claves. El análisis, el modelo y los scripts de migración son míos.',
+          tags: ['PostgreSQL', 'SQL', 'Modelado de datos', 'Migraciones'],
+        },
+        {
           id: 'query-optimization',
-          diagram: 'query-optimization.html',
           title: 'Optimización de consultas en producción',
           summary:
-            'Una consulta que tardaba entre 20 y 30 segundos y acababa en timeout, resuelta con filtros previos, índices y paginación.',
-          metrics: [
-            { value: '3-6 s', label: 'antes 20-30 s' },
-            { value: '0', label: 'timeouts' },
-          ],
+            'Una consulta masiva que procesaba todos los datos antes de responder, resuelta limitando el alcance antes de consultar, con índices y paginación.',
+          metrics: [{ value: '39 s → 5 s', label: 'en el caso medido' }],
           body: {
             problem:
-              'Una consulta que cruzaba varias tablas tardaba entre 20 y 30 segundos en devolver los datos, y con volúmenes altos terminaba en timeout: la pantalla que dependía de ella quedaba inservible justo cuando más registros había.',
+              'Una consulta masiva procesaba todos los datos antes de entregar el primer resultado, y con volúmenes altos la pantalla que dependía de ella quedaba inservible justo cuando más registros había.',
             hard:
-              'No reescribí la consulta entera: separé las tres causas y ataqué cada una. Apliqué filtros previos para que el cruce no partiera del conjunto completo, creé índices sobre los campos que participaban en los cruces y en los filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.',
+              'No reescribí la consulta entera: limité el alcance a lo que se pedía antes de consultar, creé índices sobre los campos que participaban en los cruces y en los filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.',
             result:
-              'Los tiempos bajaron a entre 3 y 6 segundos según el tamaño de la respuesta, y los timeouts desaparecieron.',
+              'En el caso medido, la respuesta bajó de 39 a 5 segundos.',
           },
           tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
         },
         {
           id: 'esignature',
-          diagram: 'esignature.html',
           title: 'Firma electrónica con validación de identidad',
           summary:
             'Un documento de 24 páginas que se llenaba a mano, ahora generado desde plantillas y firmado tras verificar la identidad del cliente.',
@@ -217,7 +212,6 @@ export const es = {
         },
         {
           id: 'access-control',
-          diagram: 'access-control.html',
           title: 'Control de accesos y permisos',
           summary:
             'Árbol de permisos sobre 17 módulos, hasta el nivel de opción y subproceso, con los usuarios y roles existentes migrados sin parar la operación.',
@@ -228,7 +222,6 @@ export const es = {
         },
         {
           id: 'layered-migration',
-          diagram: 'layered-migration.html',
           title: 'Migración a arquitectura por capas',
           summary:
             'Primera etapa de la migración de seis años de código, módulo a módulo, hasta dejar los controladores sin una sola consulta SQL en crudo.',
@@ -242,19 +235,18 @@ export const es = {
         },
         {
           id: 'infrastructure',
-          diagram: 'infrastructure.html',
           title: 'Infraestructura y despliegue',
           summary:
-            'La aplicación pasó de correr nativa a un contenedor en una instancia nueva de GCP, con nginx delante y migración en paralelo, sin cortar el servicio.',
+            'La actualización del sistema operativo del servidor en GCP, aprovechada para pasar la aplicación a contenedores, con migración en paralelo y sin cortar el servicio.',
           body: {
             problem:
-              'La aplicación corría de forma nativa sobre la máquina, sin aislamiento entre el entorno y el código.',
+              'La máquina virtual de GCP tenía que pasar a una versión nueva del sistema operativo, y la aplicación se instalaba directamente sobre el sistema, sin aislamiento entre el entorno y el código.',
             hard:
-              'Dockericé la aplicación y la desplegué en una instancia nueva de GCP, con nginx como proxy inverso entre los contenedores y el host.',
+              'Aproveché el cambio para dockerizar la aplicación y desplegarla en una instancia nueva de GCP, configurada según la versión nueva, con nginx como proxy inverso delante de los contenedores.',
             result:
-              'Ejecuté la migración en paralelo: levanté y validé la instancia nueva con la anterior aún en producción, configuré el DNS del dominio y emití los certificados con Certbot hasta dejar la aplicación operando íntegramente sobre HTTPS. Sin interrupción del servicio.',
+              'Ejecuté la migración en paralelo: levanté y validé la instancia nueva con la anterior aún en producción, configuré el DNS del dominio y emití los certificados con Certbot hasta dejar la aplicación operando íntegramente sobre HTTPS. Cero cortes de servicio; el apagado de la instancia anterior lo hizo el responsable de infraestructura.',
           },
-          tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot'],
+          tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot', 'GitHub Actions'],
         },
       ],
     },
@@ -264,7 +256,6 @@ export const es = {
       items: [
         {
           id: 'gestienda',
-          diagram: 'gestienda.html',
           title: 'Gestienda',
           role: 'Proyecto freelance',
           period: 'Nov 2026 – actualidad',
@@ -283,7 +274,6 @@ export const es = {
         },
         {
           id: 'cristal-lumired',
-          diagram: 'cristal-lumired.html',
           title: 'Sitio web y cotizador para una vidriería (en desarrollo)',
           role: 'Proyecto freelance',
           period: 'Ago 2026 – actualidad',
@@ -302,44 +292,6 @@ export const es = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wilfred-morales' },
   ],
   ui: {
-    sections: {
-      experience: 'Experiencia',
-      skills: 'Habilidades',
-      contact: 'Contacto',
-      colophon: 'Cómo está hecho este sitio',
-      profile: 'Perfil',
-    },
-    planes: {
-      ariaLabel: 'Planos',
-      previous: 'Plano anterior',
-      next: 'Plano siguiente',
-      threshold: 'Inicio',
-      context: 'Contexto',
-      data: 'Datos y decisión',
-      platform: 'Plataforma',
-      own: 'Proyectos freelance',
-      stack: 'Stack',
-      contact: 'Contacto',
-      enter: 'Empezar',
-      skipToWork: 'Ir al trabajo',
-      documentMode: 'Modo documento',
-      observatoryMode: 'Modo observatorio',
-      skipToContent: 'Saltar al contenido',
-      position: 'Vista {n} de {total}',
-    },
-    blocks: { problem: 'Problema', hard: 'Lo difícil', result: 'Resultado' },
-    project: {
-      open: 'Ver detalle',
-      close: 'Cerrar',
-      metrics: 'Cifras',
-      stack: 'Tecnologías',
-      visit: 'Ver el repositorio',
-      diagram: 'Arquitectura',
-      diagramHint:
-        'Dentro del diagrama las flechas mueven la vista y + y − acercan. Pulsa Tab para volver a la página.',
-      diagramOpen: 'Abrir el diagrama',
-    },
-    viewCode: 'Ver el código',
     chat: {
       title: 'Pregunta lo que la página no cuenta',
       intro:

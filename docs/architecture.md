@@ -11,7 +11,6 @@ Repo: https://github.com/wilfred524/portfolio (público, remoto SSH).
 | `api/` | — (no es workspace npm) | Backend **Python + FastAPI**: salud y agente de IA | 3001 |
 | `shared/` | `@portfolio/shared` | Contratos de la API tipados | — |
 | `tools/cv/` | `@portfolio/cv` | Script local que genera los PDF del CV | — |
-| `tools/diagramas.mjs` | — | Genera los diagramas de arquitectura y los tiñe con los tokens | — |
 
 `api/` no aparece en `workspaces` porque ya no es JavaScript: sus dependencias están en
 `requirements.txt` y las instala Vercel, no npm.
@@ -30,21 +29,20 @@ Repo: https://github.com/wilfred524/portfolio (público, remoto SSH).
 ## Estructura de `web/src`
 
 ```
-main.tsx / App.tsx        monta SitePage; sin router (el plano activo va en el hash)
+main.tsx / App.tsx        monta SitePage; sin router
 lib/api.ts                cliente HTTP tipado (único punto de contacto con /api)
 content/types.ts          forma del contenido; el `satisfies Profile` fuerza paridad
 content/profile.en.ts     contenido en inglés (idioma por defecto)
 content/profile.es.ts     contenido en español
 content/index.ts          content = { en, es }, Lang, LANGS
 i18n/LanguageProvider.tsx idioma activo (localStorage) + useContent()
-hooks/useObservatorio.ts  plano activo, modo documento, teclado y gesto
-page/SitePage.tsx         los siete planos; page/planos.ts los declara
-page/sections/            el contenido de cada plano (Umbral, Contexto, Trabajo, Stack…)
-ui/                       Hud, Flechas, CampoParticulas, ProjectModal, LangSwitch
-visuals/ParticleEngine.ts el campo: cielo y materia, dos lienzos (ver observatorio.md)
-visuals/muestreo.ts       texto del DOM → nube de puntos
-visuals/plan.ts           cuánta materia se lleva cada figura
-styles/                   tokens.css (todos los valores), global.css (reset), site.css
+lib/tema.ts               tema claro/oscuro (el script de index.html lo fija antes)
+lib/agente.ts             evento para abrir el chat desde la página
+page/SitePage.tsx         monta las secciones en orden (ver sitio.md)
+page/sitio/               una sección por componente, los tres diagramas SVG y sus hooks
+ui/                       Chat, ChatLanzador, LangSwitch, Bandera
+visuals/malla.ts          haces sobre la cuadrícula: un lienzo para todas las secciones
+styles/                   tokens.css (todos los valores), global.css (reset), sitio.css
 ```
 
 ## Estructura de `api/`

@@ -9,7 +9,7 @@ export function Nav() {
   const { tema, conmutar } = useTema();
 
   return (
-    <header className="nav">
+    <header className="nav tono-marino">
       <nav className="contenedor nav__in" aria-label={t.label}>
         <a className="nav__marca" href="#inicio">
           {profile.name}

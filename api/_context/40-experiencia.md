@@ -12,8 +12,11 @@ Fintech de crédito por libranza en Colombia, equipo de tecnología de 4 persona
   de negocio las ajusta sin desplegar código.
 - **Proceso mensual de puntaje:** ETL en Python en Docker con cron; más de 320.000
   personas por corrida, idempotente y reanudable.
-- **Optimización de consultas:** de 20-30 s a 3-6 s con filtros previos, índices y
-  paginación.
+- **Normalización de la base de datos:** una tabla plana de 159 columnas pasa a un
+  modelo relacional; 137 columnas descartadas, cada una con su motivo, y un catálogo
+  único de conceptos.
+- **Optimización de consultas:** de 39 s a 5 s en el caso medido, limitando el alcance
+  antes de consultar, con índices y paginación.
 - **Firma electrónica, control de accesos, migración por capas e infraestructura:** ver
   el detalle de cada proyecto en la página.
 

@@ -141,7 +141,7 @@
         <p class="job-company">Freelance</p>
         <p class="job-meta">Aug 2026 - Present</p>
         <p class="job-meta">Remote</p>
-        <p class="tagline">Commissioned work, remote.</p>
+        
         
         <div class="entry">
           <p class="entry-title">Gestienda <span class="stack">React, JavaScript, PostgreSQL, Supabase, PWA</span></p>
@@ -149,7 +149,7 @@
             <li>I build Gestienda, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client.</li>
             <li>Moved the balance, credit limit and stock rules into PostgreSQL: a trigger computes the balance, the ledger is insert only and each business can only reach its own data (RLS).</li>
             <li>Designed the offline mode: operations are saved in a local queue and sent in order when the network returns, without duplicates.</li>
-            <li>I apply schema migrations in production with a prior backup and every balance checked before and after, with none altered.</li>
+            <li>I apply production migrations with a prior backup and every balance checked before and after.</li>
           </ul>
         </div>
 
@@ -167,14 +167,14 @@
         <p class="job-company">GAF Technology Solutions</p>
         <p class="job-meta">Oct 2025 - Jul 2026</p>
         <p class="job-meta">Fixed-term project contract · Remote, Colombia</p>
-        <p class="tagline">Payroll-deduction lending fintech. Technology team of 4. Git workflow with feature branches and pull requests, in sprints (Scrum). Besides the backend, I built the frontend of my modules in Vue.js and Inertia.js, and nearly all of the frontend at CK Comercializadora, a company in the same group.</p>
+        <p class="tagline">Payroll-deduction lending fintech. Technology team of 4. Besides the backend, I built the frontend of my modules in Vue.js and Inertia.js, and nearly all of the frontend at CK Comercializadora, a company in the same group.</p>
         
         <div class="entry">
           <p class="entry-title">Credit rules engine <span class="stack">Laravel, Vue.js, Inertia.js, PostgreSQL</span></p>
           <ul>
             <li>Modelled the data and translated business policy into a rules schema in PostgreSQL: eligibility, garnishments, term limits, and employment and financial requirements per payer. The business team now adjusts parameters without a deployment.</li>
             <li>Implemented the full evaluation logic: borrowing-capacity calculation under Law 1527 (payroll-deduction lending) and Law 50 for active employees and pensioners, decision criteria, special rules, and application re-evaluation.</li>
-            <li>Built the public application portal with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Adapted its requests to the submission REST API, which a colleague built.</li>
+            <li>Built the public application portal and the parameters module, with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Extended the submission REST API, which a colleague created.</li>
           </ul>
         </div>
 
@@ -187,10 +187,16 @@
         </div>
 
         <div class="entry">
+          <p class="entry-title">Database normalisation <span class="stack">PostgreSQL, SQL, Data modelling, Migrations</span></p>
+          <ul>
+            <li>Normalised a flat 159-column table into a relational model: 137 columns discarded, each with its reason, thousands of codes grouped into a single catalogue with regular expressions, AI and manual review, and three sources merged into one table. Analysis, model and migration scripts are my own.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
           <p class="entry-title">Query optimisation in production <span class="stack">PostgreSQL, SQL, Laravel, Eloquent ORM</span></p>
           <ul>
-            <li>Cut a multi-table query from 20-30 seconds down to 3-6, removing the timeouts that made the screen depending on it unusable under high volume.</li>
-            <li>Applied filters upfront so the join would not start from the full set, added indexes on the fields used in joins and filters, and paginated the response so the page stopped loading everything at once.</li>
+            <li>Cut a heavy query that processed all the data before responding from 39 to 5 seconds in the measured case: limited the scope before querying, added indexes for joins and filters and paginated the response.</li>
           </ul>
         </div>
 
@@ -220,9 +226,9 @@
         </div>
 
         <div class="entry">
-          <p class="entry-title">Infrastructure and deployment <span class="stack">Docker, Linux, Nginx, GCP, Certbot</span></p>
+          <p class="entry-title">Infrastructure and deployment <span class="stack">Docker, Linux, Nginx, GCP, Certbot, GitHub Actions</span></p>
           <ul>
-            <li>Containerised the application with Docker, which had been running natively on the machine, and deployed it on a new GCP instance with nginx as a reverse proxy between the containers and the host.</li>
+            <li>Used an operating system upgrade on the GCP virtual machine to containerise the application, which had been installed directly on the system, and deployed it on a new instance with nginx as a reverse proxy.</li>
             <li>Migrated in parallel: validated the new instance while the old one was still in production, configured DNS and issued certificates with Certbot until it ran fully over HTTPS, with no downtime.</li>
             <li>Worked on the GitHub Actions workflows: deployment over SSH and security scanning with Snyk and Gitleaks.</li>
           </ul>

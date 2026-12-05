@@ -141,7 +141,7 @@
         <p class="job-company">Freelance</p>
         <p class="job-meta">Ago 2026 - actualidad</p>
         <p class="job-meta">Remoto</p>
-        <p class="tagline">Desarrollo por encargo, en remoto.</p>
+        
         
         <div class="entry">
           <p class="entry-title">Gestienda <span class="stack">React, JavaScript, PostgreSQL, Supabase, PWA</span></p>
@@ -149,7 +149,7 @@
             <li>Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real.</li>
             <li>Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS).</li>
             <li>Diseñé el modo sin conexión: las operaciones se guardan en una cola local y se envían en orden al volver la red, sin duplicarse.</li>
-            <li>Aplico las migraciones de esquema en producción con respaldo previo y verificación de cada saldo antes y después, sin alterar ninguno.</li>
+            <li>Aplico las migraciones en producción con respaldo previo y cada saldo verificado antes y después.</li>
           </ul>
         </div>
 
@@ -167,14 +167,14 @@
         <p class="job-company">GAF Technology Solutions</p>
         <p class="job-meta">Oct 2025 - Jul 2026</p>
         <p class="job-meta">Contrato por obra o labor · Remoto, Colombia</p>
-        <p class="tagline">Fintech de crédito por libranza. Equipo de tecnología de 4 personas. Flujo con Git por ramas y pull requests, en sprints (Scrum). Además del backend, construí el frontend de mis módulos en Vue.js e Inertia.js, y casi todo el de CK Comercializadora, empresa del mismo grupo.</p>
+        <p class="tagline">Fintech de crédito por libranza. Equipo de tecnología de 4 personas. Además del backend, construí el frontend de mis módulos en Vue.js e Inertia.js, y casi todo el de CK Comercializadora, empresa del mismo grupo.</p>
         
         <div class="entry">
           <p class="entry-title">Motor de reglas de crédito <span class="stack">Laravel, Vue.js, Inertia.js, PostgreSQL</span></p>
           <ul>
             <li>Modelé los datos y traduje las reglas de negocio a un esquema de políticas en PostgreSQL: elegibilidad, embargos, límites de plazo y requisitos laborales y financieros por pagaduría. El área de negocio ajusta parámetros sin desplegar código.</li>
             <li>Implementé la evaluación completa: cálculo de capacidad de endeudamiento según la Ley 1527 (libranzas) y la Ley 50 para activos y pensionados, criterios de decisión, reglas especiales y reevaluación de solicitudes.</li>
-            <li>Construí el portal público de solicitudes con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Adapté sus peticiones a la API REST de envío, que construyó un compañero.</li>
+            <li>Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío, que creó un compañero.</li>
           </ul>
         </div>
 
@@ -187,10 +187,16 @@
         </div>
 
         <div class="entry">
+          <p class="entry-title">Normalización de la base de datos <span class="stack">PostgreSQL, SQL, Modelado de datos, Migraciones</span></p>
+          <ul>
+            <li>Normalicé una tabla plana de 159 columnas en un modelo relacional: 137 columnas descartadas, cada una con su motivo, miles de códigos agrupados en un catálogo único con expresiones regulares, IA y revisión manual, y tres fuentes reunidas en una tabla. Análisis, modelo y scripts de migración propios.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
           <p class="entry-title">Optimización de consultas en producción <span class="stack">PostgreSQL, SQL, Laravel, Eloquent ORM</span></p>
           <ul>
-            <li>Reduje de 20-30 a 3-6 segundos una consulta que cruzaba varias tablas y eliminé los timeouts que dejaban inservible su pantalla con volúmenes altos.</li>
-            <li>Apliqué filtros previos para que el cruce no partiera del conjunto completo, creé índices sobre los campos usados en cruces y filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.</li>
+            <li>Reduje de 39 a 5 segundos, en el caso medido, una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.</li>
           </ul>
         </div>
 
@@ -220,9 +226,9 @@
         </div>
 
         <div class="entry">
-          <p class="entry-title">Infraestructura y despliegue <span class="stack">Docker, Linux, Nginx, GCP, Certbot</span></p>
+          <p class="entry-title">Infraestructura y despliegue <span class="stack">Docker, Linux, Nginx, GCP, Certbot, GitHub Actions</span></p>
           <ul>
-            <li>Dockericé la aplicación, que corría de forma nativa sobre la máquina, y la desplegué en una instancia nueva de GCP con nginx como proxy inverso entre los contenedores y el host.</li>
+            <li>Aproveché la actualización del sistema operativo de la máquina virtual de GCP para dockerizar la aplicación, que se instalaba directamente sobre el sistema, y la desplegué en una instancia nueva con nginx como proxy inverso.</li>
             <li>Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio.</li>
             <li>Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis de seguridad con Snyk y Gitleaks.</li>
           </ul>

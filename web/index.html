@@ -6,17 +6,17 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Deben seguir a --bg de tokens.css en cada tema, o queda una franja de otro color
-         en la barra del navegador móvil. -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1f3a" media="(prefers-color-scheme: dark)" />
-    <!-- Fija el tema antes del primer pintado para que no parpadee. La clave debe
-         coincidir con CLAVE_TEMA de src/lib/tema.ts. -->
+    <!-- Debe seguir al fondo de la barra (.nav, tono marino de tokens.css), o queda una
+         franja de otro color en la barra del navegador móvil. -->
+    <meta name="theme-color" content="#0b1f3a" />
+    <!-- Fija el tema antes del primer pintado para que no parpadee: claro salvo que el
+         visitante haya elegido oscuro. La clave debe coincidir con CLAVE_TEMA de
+         src/lib/tema.ts. -->
     <script>
       (function () {
         var t = null;
         try { t = localStorage.getItem('tema'); } catch (e) {}
-        if (t !== 'claro' && t !== 'oscuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+        if (t !== 'oscuro') t = 'claro';
         document.documentElement.dataset.tema = t;
       })();
     </script>

@@ -2,27 +2,23 @@
 
 ## Contenido
 
-Todo el copy vive en `web/src/content/profile.ts` (nombre, rol, tagline, availability,
-ticker, ubicación, email, teléfono, bio, `skills`, `projectGroups`, `social`). Para
-cambiar textos/datos reales, editar **solo** ese archivo. Tipos: `ProjectItem`,
-`ProjectGroup`.
-
-Estructura de proyectos: `projectGroups` = lista de `{ category, items[] }`, y cada item
-`{ title, context, description, tags[] }`. Se renderizan agrupados y compactos en
-`Projects.tsx`.
+Todo el copy vive en `web/src/content/profile.es.ts` y `profile.en.ts`, con la forma de
+`content/types.ts`. El bloque `site` es el texto de la página; `ui.chat`, el del chat;
+`employments`, `projectGroups`, `skillGroups` y `facts` los lee el CV
+(`tools/cv/src/build.ts`). Un dato que cambia (una cifra, un proyecto) se corrige en
+`site` y en los campos del CV a la vez.
 
 ## Diseño
 
-Hay un solo diseño y es la página: **el observatorio**, siete planos sobre un campo de
-partículas. Cómo funciona, en [`observatorio.md`](observatorio.md). La reconstrucción
-del sistema Henry que había antes se retiró entera —código, estilos y spec— junto con
-los hooks de scroll que solo ella usaba.
+Hay un solo diseño y es la página, descrita en [`sitio.md`](sitio.md). El observatorio
+anterior (planos sin scroll sobre un campo de partículas) se retiró entero el
+2026-12-05.
 
 - Los tokens viven en `web/src/styles/tokens.css` y son el único sitio con valores de
-  color, tipografía y ritmo. Un color escrito a mano en `site.css` es un error, no una
-  excepción.
+  color, tipografía y ritmo, en los dos temas. Un color escrito a mano en `sitio.css` es
+  un error, no una excepción.
 - Los estilos son CSS plano, sin Tailwind, en tres archivos: `tokens.css`, `global.css`
-  (reset y fundamentos) y `site.css` (todo lo demás).
+  (reset y fundamentos) y `sitio.css` (todo lo demás).
 
 ## Estilo de código
 
@@ -47,35 +43,18 @@ los hooks de scroll que solo ella usaba.
   foco ni bloqueo de `overflow` en `body`: el bloqueo del fondo lo hace
   `overscroll-behavior: contain` en `dialog:modal` y `::backdrop`.
 - Fuentes: solo el subconjunto latino, servido desde `web/public/fonts/` con nombre fijo
-  y declarado en `styles/fonts.css`; Inter y Montserrat van precargadas en `index.html`.
+  y declarado en `styles/fonts.css`: Inter, Inter Tight y JetBrains Mono. Inter e Inter
+  Tight van precargadas en `index.html`.
   Nada de importar `@fontsource-variable/*` desde el código: arrastra los 16 subconjuntos
   y les pone hash, y así no se pueden precargar.
 
 ## Diagramas
 
-Cada proyecto abre con un diagrama de arquitectura en `web/public/diagramas/<idioma>/`.
-**No se editan a mano**: la fuente son los JSON de `diagramas/<idioma>/` y
-`npm run build:diagramas` los regenera con archify, que vive fuera del repo
-(`~/.claude/skills/archify`, o donde apunte `ARCHIFY_HOME`). Por eso los HTML se versionan:
-el build de Vercel no tiene la herramienta.
-
-**Van en los dos idiomas**, como el resto del copy: el modal sirve `/diagramas/es/…` o
-`/diagramas/en/…` según el idioma activo. El script compara los ids de las dos carpetas
-antes de generar nada y aborta si falta uno en alguna, porque ese fallo no aparecería en el
-build sino al expandir la pieza. Traducir no basta: el español es más largo y archify valida
-que ninguna etiqueta desborde su nodo, así que cada idioma lleva su propia geometría.
-
-Después de generar cada uno, el script lee `tokens.css` y reescribe con esos valores las
-variables de color del diagrama, y cambia su tipografía por Inter incrustada quitando la
-petición a Google Fonts. Un cambio de token se propaga con un `build:diagramas`; no hay
-colores escritos dos veces.
-
-Para añadir uno: escribir `diagramas/en/<id>.<tipo>.json` y su par en `diagramas/es/`
-—tipos `architecture`, `workflow`, `sequence`, `dataflow`, `lifecycle`—, validar cada uno
-con `archify validate <tipo> <archivo> --quality showcase` hasta que dé los 9 checks sin
-errores ni avisos, y apuntar el proyecto a `<id>.html` con el campo `diagram` en los dos
-`profile.*.ts`. Un recibo con 4 checks es
-validación básica, no aceptación.
+Los diagramas de los tres casos y de «Más trabajo» son componentes SVG en
+`web/src/page/sitio/` (`DiagramaFirma`, `DiagramaNormalizacion`, `DiagramaReglas`,
+`DiagramaFlujo`). Sus textos salen del bloque `site` de `profile.*.ts`, en los dos
+idiomas. Al cambiar un texto o una caja hay que comprobar que ninguna chispa cruza una
+caja con texto en ningún paso ni idioma.
 
 ## Git
 

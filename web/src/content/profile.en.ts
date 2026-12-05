@@ -5,20 +5,14 @@ import type { Profile } from './types';
 export const en = {
   name: 'Wilfred Morales',
   role: 'Backend developer',
-  stack: 'PHP · Laravel · PostgreSQL · Python',
   credential:
     'Configurable business logic, external service integrations and batch processing, shipped to production.',
-  availability: 'Freelance backend developer · Open to roles or contracts, remote or in Bogotá',
-  trajectory: 'Bogotá, Colombia · Remote, hybrid or on-site (GMT-5)',
-  heroSlogan: { start: 'Ideas', link: 'into', end: 'Product' },
   location: 'Bogotá, Colombia',
   email: 'wilfred3019@gmail.com',
   phone: '+57 322 310 3476',
   repoUrl: 'https://github.com/wilfred524/portfolio',
   siteUrl: 'https://portfolio-wilfred524.vercel.app',
   cv: { label: 'Download CV', url: '/Wilfred-Morales-Backend-Developer.pdf' },
-  colophon:
-    'React and TypeScript, no animation library: the particle field is 2D canvas and samples the typography of the document itself to form each heading. A single profile file feeds the page, the PDF CV and what the assistant knows. The assistant itself runs on Python in serverless functions. The code is public.',
   facts: [
     {
       id: 'education',
@@ -116,8 +110,6 @@ export const en = {
     {
       id: 'freelance',
       employer: 'Freelance',
-      tagline:
-        'Commissioned work, remote.',
       role: 'Backend Developer',
       period: 'Aug 2026 – Present',
       mode: 'Remote',
@@ -126,7 +118,7 @@ export const en = {
       id: 'gaf',
       employer: 'GAF Technology Solutions',
       tagline:
-        'Payroll-deduction lending fintech. Technology team of 4. Git workflow with feature branches and pull requests, in sprints (Scrum). Besides the backend, I built the frontend of my modules in Vue.js and Inertia.js, and nearly all of the frontend at CK Comercializadora, a company in the same group.',
+        'Payroll-deduction lending fintech. Technology team of 4. Besides the backend, I built the frontend of my modules in Vue.js and Inertia.js, and nearly all of the frontend at CK Comercializadora, a company in the same group.',
       role: 'Backend Developer',
       period: 'Oct 2025 – Jul 2026',
       mode: 'Fixed-term project contract · Remote, Colombia',
@@ -139,7 +131,6 @@ export const en = {
       items: [
         {
           id: 'rules-engine',
-          diagram: 'rules-engine.html',
           title: 'Credit rules engine',
           summary:
             'Credit policy lives as data in PostgreSQL, not as code: the business team adjusts a term limit without waiting for a deployment.',
@@ -149,13 +140,12 @@ export const en = {
             hard:
               'I modelled the data and translated business policy into a rules schema in PostgreSQL (eligibility, garnishments, term limits, employment and financial requirements per paying entity), so the code does not know what the rules are, only how to apply them. On top of that I implemented the full evaluation: borrowing-capacity calculation under Law 1527 (payroll-deduction lending) and Law 50 for active employees and pensioners, decision criteria, special rules, application re-evaluation, and the front-end and back-end validation.',
             result:
-              'The business team adjusts parameters without touching code or waiting for a deployment, and every application is traced back to the advisor who filed it. A colleague built the submission REST API; I restructured its request body several times as the model changed.',
+              'The business team adjusts parameters from a GAF module I also built, without touching code or waiting for a deployment, and every application is traced back to the advisor who filed it. The application form is mine too. A colleague created the submission REST API; I grew it with the model, changing its request body and adding parameters as the rules changed.',
           },
           tags: ['Laravel', 'Vue.js', 'Inertia.js', 'PostgreSQL'],
         },
         {
           id: 'scoring',
-          diagram: 'scoring.html',
           title: 'Monthly credit scoring process',
           summary:
             'A container on a monthly cron pulls the data from PostgreSQL, runs the risk model and loads the results with no manual step.',
@@ -174,28 +164,33 @@ export const en = {
           tags: ['Python', 'PostgreSQL', 'Docker', 'Laravel'],
         },
         {
+          id: 'normalization',
+          title: 'Database normalisation',
+          summary:
+            'A flat 159-column table turned into a relational model, with a single catalogue of concepts and no duplicated data.',
+          metrics: [{ value: '137', label: 'columns discarded, out of 159' }],
+          brief:
+            'I reviewed every column of a flat 159-column table and gave each one a justified destination: 137 did not make it into the new model. I grouped thousands of codes with differing descriptions into a single catalogue, using regular expressions and AI with manual review of every grouping, and brought three sources of movements together in one table linked by keys. The analysis, the model and the migration scripts are mine.',
+          tags: ['PostgreSQL', 'SQL', 'Data modelling', 'Migrations'],
+        },
+        {
           id: 'query-optimization',
-          diagram: 'query-optimization.html',
           title: 'Query optimisation in production',
           summary:
-            'A query that took 20 to 30 seconds and ended in timeouts, fixed with upfront filters, indexes and pagination.',
-          metrics: [
-            { value: '3-6 s', label: 'previously 20-30 s' },
-            { value: '0', label: 'timeouts' },
-          ],
+            'A heavy query that processed all the data before responding, fixed by limiting the scope before querying, with indexes and pagination.',
+          metrics: [{ value: '39 s → 5 s', label: 'in the measured case' }],
           body: {
             problem:
-              'A query joining several tables took between 20 and 30 seconds to return, and timed out under high volume: the screen that depended on it was unusable exactly when there were most records to show.',
+              'A heavy query processed all the data before returning the first result, and under high volume the screen that depended on it was unusable exactly when there were most records to show.',
             hard:
-              'I did not rewrite the whole query: I separated the three causes and went after each one. I applied filters upfront so the join would not start from the full set, added indexes on the fields taking part in the joins and the filters, and paginated the response so the page stopped loading everything at once.',
+              'I did not rewrite the whole query: I limited the scope to what was requested before querying, added indexes on the fields taking part in the joins and the filters, and paginated the response so the page stopped loading everything at once.',
             result:
-              'Response times dropped to between 3 and 6 seconds depending on the size of the result, and the timeouts were gone.',
+              'In the measured case, response time dropped from 39 to 5 seconds.',
           },
           tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
         },
         {
           id: 'esignature',
-          diagram: 'esignature.html',
           title: 'Electronic signature with identity validation',
           summary:
             'A 24-page document that used to be filled in by hand, now generated from templates and signed once the customer identity checks out.',
@@ -215,7 +210,6 @@ export const en = {
         },
         {
           id: 'access-control',
-          diagram: 'access-control.html',
           title: 'Access control and permissions',
           summary:
             'A permission tree across 17 modules, down to the option and sub-process level, with existing users and roles migrated without stopping operations.',
@@ -226,7 +220,6 @@ export const en = {
         },
         {
           id: 'layered-migration',
-          diagram: 'layered-migration.html',
           title: 'Migration to a layered architecture',
           summary:
             'First stage of migrating six years of code, module by module, until controllers held no raw SQL at all.',
@@ -240,19 +233,18 @@ export const en = {
         },
         {
           id: 'infrastructure',
-          diagram: 'infrastructure.html',
           title: 'Infrastructure and deployment',
           summary:
-            'The application went from running natively to a container on a new GCP instance, with nginx in front and a parallel migration, with no downtime.',
+            'An operating system upgrade on the GCP server, used to move the application to containers, with a parallel migration and no downtime.',
           body: {
             problem:
-              'The application ran natively on the machine, with no isolation between environment and code.',
+              'The GCP virtual machine had to move to a new operating system version, and the application was installed directly on the system, with no isolation between environment and code.',
             hard:
-              'I containerised the application with Docker and deployed it on a new GCP instance, with nginx as a reverse proxy between the containers and the host.',
+              'I used the change to containerise the application with Docker and deploy it on a new GCP instance, configured for the new version, with nginx as a reverse proxy in front of the containers.',
             result:
-              'I ran the migration in parallel: I brought up and validated the new instance while the old one was still in production, configured the domain DNS and issued the certificates with Certbot until the application ran entirely over HTTPS. No service interruption.',
+              'I ran the migration in parallel: I brought up and validated the new instance while the old one was still in production, configured the domain DNS and issued the certificates with Certbot until the application ran entirely over HTTPS. Zero downtime; the infrastructure lead shut down the old instance.',
           },
-          tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot'],
+          tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot', 'GitHub Actions'],
         },
       ],
     },
@@ -262,7 +254,6 @@ export const en = {
       items: [
         {
           id: 'gestienda',
-          diagram: 'gestienda.html',
           title: 'Gestienda',
           role: 'Freelance project',
           period: 'Nov 2026 – Present',
@@ -281,7 +272,6 @@ export const en = {
         },
         {
           id: 'cristal-lumired',
-          diagram: 'cristal-lumired.html',
           title: 'Website and quoter for a glass shop (in progress)',
           role: 'Freelance project',
           period: 'Aug 2026 – Present',
@@ -300,44 +290,6 @@ export const en = {
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/wilfred-morales' },
   ],
   ui: {
-    sections: {
-      experience: 'Experience',
-      skills: 'Skills',
-      contact: 'Contact',
-      colophon: 'How this site is built',
-      profile: 'Profile',
-    },
-    planes: {
-      ariaLabel: 'Views',
-      previous: 'Previous view',
-      next: 'Next view',
-      threshold: 'Start',
-      context: 'Context',
-      data: 'Data and decisions',
-      platform: 'The platform',
-      own: 'Freelance projects',
-      stack: 'Stack',
-      contact: 'Contact',
-      enter: 'Begin',
-      skipToWork: 'Skip to the work',
-      documentMode: 'Document view',
-      observatoryMode: 'Observatory view',
-      skipToContent: 'Skip to content',
-      position: 'View {n} of {total}',
-    },
-    blocks: { problem: 'Problem', hard: 'The hard part', result: 'Outcome' },
-    project: {
-      open: 'View detail',
-      close: 'Close',
-      metrics: 'Numbers',
-      stack: 'Stack',
-      visit: 'View the repository',
-      diagram: 'Architecture',
-      diagramHint:
-        'Inside the diagram, arrows pan and + and − zoom. Press Tab to come back to the page.',
-      diagramOpen: 'Open the diagram',
-    },
-    viewCode: 'View the code',
     chat: {
       title: 'Ask what the page leaves out',
       intro: 'Why he made each decision, how he works, and what sits behind each project.',
