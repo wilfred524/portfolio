@@ -48,7 +48,6 @@ export const es = {
         'Laravel',
         'Eloquent ORM',
         'Laravel Queues',
-        'Composer',
         'APIs REST',
         'Python',
         'FastAPI',
@@ -73,39 +72,33 @@ export const es = {
         'Spatie Laravel Permission',
         'RBAC',
         'MFA',
-        'Gestión de sesiones',
         'Row Level Security (RLS)',
         'Snyk',
         'Gitleaks',
-        'reCAPTCHA Enterprise',
       ],
     },
     {
       area: 'Automatización e IA',
-      items: ['Desarrollo asistido por IA', 'OpenAI API', 'API de DeepSeek', 'n8n', 'Webhooks'],
+      items: ['Desarrollo asistido por IA', 'Claude Code', 'Prompt engineering', 'OpenAI API', 'API de DeepSeek', 'Webhooks'],
     },
     {
       area: 'Frontend',
-      items: ['Vue.js 3', 'Inertia.js', 'Blade', 'Tailwind CSS', 'Vite'],
+      items: ['Vue.js 3', 'Inertia.js', 'Tailwind CSS', 'Vite'],
     },
     {
       area: 'Infraestructura y nube',
       items: [
         'Docker',
-        'Docker Compose',
         'Linux',
-        'Bash',
         'Nginx',
         'Google Cloud (GCP)',
-        'AWS',
         'AWS S3',
         'Vercel',
-        'Certbot',
       ],
     },
     {
       area: 'Proceso',
-      items: ['Git', 'GitHub', 'Pull requests', 'GitHub Actions', 'CI/CD', 'PHPUnit', 'Scrum', 'Metodologías ágiles'],
+      items: ['Git', 'GitHub', 'GitHub Actions', 'CI/CD', 'PHPUnit', 'Scrum'],
     },
   ],
   employments: [
@@ -147,6 +140,25 @@ export const es = {
           tags: ['Laravel', 'Vue.js', 'Inertia.js', 'PostgreSQL'],
         },
         {
+          id: 'esignature',
+          title: 'Firma electrónica con validación de identidad',
+          summary:
+            'Un documento de 24 páginas que se llenaba a mano, ahora generado desde plantillas y firmado tras verificar la identidad del cliente.',
+          metrics: [
+            { value: '24', label: 'páginas antes a mano' },
+            { value: '20 min', label: 'trámite completo' },
+          ],
+          body: {
+            problem:
+              'El módulo anterior estaba en desuso y el documento, de 24 páginas, se llenaba a mano. Construí el módulo desde cero: ahora se genera automáticamente desde plantillas, con una plantilla distinta por producto.',
+            hard:
+              'Lo difícil no es firmar: es que todo encaje antes de firmar. El asesor aprueba un borrador, se validan los datos del cliente contra TransUnion y la identidad se verifica por OTP o KBA. Diseñé el flujo como una máquina de estados sobre las respuestas asíncronas de la API REST del proveedor, para que un proceso largo termine siempre en un documento válido o en un error que el usuario pueda resolver.',
+            result:
+              'El proveedor devuelve el documento firmado con su hash, queda la trazabilidad de la transacción y el respaldo en S3. El trámite completo se cierra en unos 20 minutos, frente a un llenado manual de 24 páginas.',
+          },
+          tags: ['Laravel', 'Vue.js', 'Python', 'TransUnion', 'AWS S3'],
+        },
+        {
           id: 'scoring',
           title: 'Proceso mensual de puntaje crediticio',
           summary:
@@ -176,64 +188,6 @@ export const es = {
           tags: ['PostgreSQL', 'SQL', 'Modelado de datos', 'Migraciones'],
         },
         {
-          id: 'query-optimization',
-          title: 'Optimización de consultas en producción',
-          summary:
-            'Una consulta masiva que procesaba todos los datos antes de responder, resuelta limitando el alcance antes de consultar, con índices y paginación.',
-          metrics: [{ value: '39 s → 5 s', label: 'en el caso medido' }],
-          body: {
-            problem:
-              'Una consulta masiva procesaba todos los datos antes de entregar el primer resultado, y con volúmenes altos la pantalla que dependía de ella quedaba inservible justo cuando más registros había.',
-            hard:
-              'No reescribí la consulta entera: limité el alcance a lo que se pedía antes de consultar, creé índices sobre los campos que participaban en los cruces y en los filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.',
-            result:
-              'En el caso medido, la respuesta bajó de 39 a 5 segundos.',
-          },
-          tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
-        },
-        {
-          id: 'esignature',
-          title: 'Firma electrónica con validación de identidad',
-          summary:
-            'Un documento de 24 páginas que se llenaba a mano, ahora generado desde plantillas y firmado tras verificar la identidad del cliente.',
-          metrics: [
-            { value: '24', label: 'páginas antes a mano' },
-            { value: '20 min', label: 'trámite completo' },
-          ],
-          body: {
-            problem:
-              'El módulo anterior estaba en desuso y el documento, de 24 páginas, se llenaba a mano. Construí el módulo desde cero: ahora se genera automáticamente desde plantillas, con una plantilla distinta por producto.',
-            hard:
-              'Lo difícil no es firmar: es que todo encaje antes de firmar. El asesor aprueba un borrador, se validan los datos del cliente contra TransUnion y la identidad se verifica por OTP o KBA. Diseñé el flujo como una máquina de estados sobre las respuestas asíncronas de la API REST del proveedor, para que un proceso largo termine siempre en un documento válido o en un error que el usuario pueda resolver.',
-            result:
-              'El proveedor devuelve el documento firmado con su hash, queda la trazabilidad de la transacción y el respaldo en S3. El trámite completo se cierra en unos 20 minutos, frente a un llenado manual de 24 páginas.',
-          },
-          tags: ['Laravel', 'Vue.js', 'Python', 'TransUnion', 'AWS S3'],
-        },
-        {
-          id: 'access-control',
-          title: 'Control de accesos y permisos',
-          summary:
-            'Árbol de permisos sobre 17 módulos, hasta el nivel de opción y subproceso, con los usuarios y roles existentes migrados sin parar la operación.',
-          metrics: [{ value: '17', label: 'módulos cubiertos' }],
-          brief:
-            'Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes al esquema nuevo sin interrumpir la operación. También implementé el MFA: al entrar desde un equipo nuevo se pide un código de un solo uso por correo, que expira en 15 minutos, y la confianza queda recordada por usuario y equipo.',
-          tags: ['Spatie Permission', 'MFA', 'Laravel', 'PostgreSQL'],
-        },
-        {
-          id: 'layered-migration',
-          title: 'Migración a arquitectura por capas',
-          summary:
-            'Primera etapa de la migración de seis años de código, módulo a módulo, hasta dejar los controladores sin una sola consulta SQL en crudo.',
-          metrics: [
-            { value: '6 años', label: 'de código heredado' },
-            { value: '3 meses', label: 'de trabajo' },
-          ],
-          brief:
-            'Participé en la primera etapa de la migración de la plataforma, con seis años de código, hacia una arquitectura por capas, verificando módulo a módulo cada cambio antes de continuar y eliminando por completo las consultas SQL en crudo de los controladores. Tres meses de trabajo, con revisión del líder técnico en cada paso.',
-          tags: ['Arquitectura por capas', 'Laravel', 'PostgreSQL'],
-        },
-        {
           id: 'infrastructure',
           title: 'Infraestructura y despliegue',
           summary:
@@ -247,6 +201,45 @@ export const es = {
               'Ejecuté la migración en paralelo: levanté y validé la instancia nueva con la anterior aún en producción, configuré el DNS del dominio y emití los certificados con Certbot hasta dejar la aplicación operando íntegramente sobre HTTPS. Cero cortes de servicio; el apagado de la instancia anterior lo hizo el responsable de infraestructura.',
           },
           tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot', 'GitHub Actions'],
+        },
+        {
+          id: 'access-control',
+          title: 'Control de accesos y permisos',
+          summary:
+            'Árbol de permisos sobre 17 módulos, hasta el nivel de opción y subproceso, con los usuarios y roles existentes migrados sin parar la operación.',
+          metrics: [{ value: '17', label: 'módulos cubiertos' }],
+          brief:
+            'Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes al esquema nuevo sin interrumpir la operación. También implementé el MFA: al entrar desde un equipo nuevo se pide un código de un solo uso por correo, que expira en 15 minutos, y la confianza queda recordada por usuario y equipo.',
+          tags: ['Spatie Permission', 'MFA', 'Laravel', 'PostgreSQL'],
+        },
+        {
+          id: 'query-optimization',
+          title: 'Optimización de consultas en producción',
+          summary:
+            'Una consulta masiva que procesaba todos los datos antes de responder, resuelta limitando el alcance antes de consultar, con índices y paginación.',
+          metrics: [{ value: '39 s → 5 s', label: 'de respuesta' }],
+          body: {
+            problem:
+              'Una consulta masiva procesaba todos los datos antes de entregar el primer resultado, y con volúmenes altos la pantalla que dependía de ella quedaba inservible justo cuando más registros había.',
+            hard:
+              'No reescribí la consulta entera: limité el alcance a lo que se pedía antes de consultar, creé índices sobre los campos que participaban en los cruces y en los filtros, y paginé la respuesta para que la carga dejara de traerlo todo de golpe.',
+            result:
+              'La respuesta bajó de 39 a 5 segundos.',
+          },
+          tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
+        },
+        {
+          id: 'layered-migration',
+          title: 'Migración a arquitectura por capas',
+          summary:
+            'Primera etapa de la migración de seis años de código, módulo a módulo, hasta dejar los controladores sin una sola consulta SQL en crudo.',
+          metrics: [
+            { value: '6 años', label: 'de código heredado' },
+            { value: '3 meses', label: 'de trabajo' },
+          ],
+          brief:
+            'Participé en la primera etapa de la migración de la plataforma, con seis años de código, hacia una arquitectura por capas, verificando módulo a módulo cada cambio antes de continuar y eliminando por completo las consultas SQL en crudo de los controladores. Tres meses de trabajo, con revisión del líder técnico en cada paso.',
+          tags: ['Arquitectura por capas', 'Laravel', 'PostgreSQL'],
         },
       ],
     },
@@ -274,7 +267,7 @@ export const es = {
         },
         {
           id: 'cristal-lumired',
-          title: 'Sitio web y cotizador para una vidriería (en desarrollo)',
+          title: 'Sitio web y cotizador para una vidriería',
           role: 'Proyecto freelance',
           period: 'Ago 2026 – actualidad',
           summary:
@@ -283,6 +276,19 @@ export const es = {
           brief:
             'Construí el cotizador de una vidriería chilena a partir de la planilla de precios que el cliente mantenía. La extraje una sola vez a JSON, desplegando cada fórmula hasta dejarla escrita sobre medidas y costos fijos, y el motor, en Python y FastAPI, reproduce las 898 celdas que Excel había calculado. La landing y el cotizador, en Vue y Tailwind, están diseñados para ser públicos: salen prerenderizados y su API devuelve solo la combinación pedida, porque enviar la grilla habría entregado la lista de precios a cualquiera que abriera las herramientas del navegador.',
           tags: ['Python', 'FastAPI', 'Vue.js', 'Tailwind CSS', 'Vercel'],
+        },
+      ],
+    },
+    {
+      category: 'Proyectos propios',
+      items: [
+        {
+          id: 'portfolio-agent',
+          title: 'Agente de IA del portafolio',
+          role: 'Proyecto propio',
+          summary:
+            'Un agente que responde sobre mi trabajo a partir de un contexto en markdown y agenda llamadas sobre la disponibilidad real del calendario.',
+          tags: ['Python', 'FastAPI', 'API de DeepSeek', 'Google Calendar API', 'Vercel'],
         },
       ],
     },
@@ -483,7 +489,7 @@ export const es = {
           },
           {
             title: 'Entrega por API',
-            body: 'Los datos llegan a GAF ya validados. La API de envío la creó un compañero; yo la hice crecer con el modelo: cambié el payload, añadí parámetros y la adapté cada vez que cambiaban las reglas.',
+            body: 'Los datos llegan a GAF ya validados. Hice crecer la API de envío con el modelo: cambié el payload, añadí parámetros y la adapté cada vez que cambiaban las reglas.',
           },
           {
             title: 'El área de negocio decide sin desplegar',
@@ -531,7 +537,7 @@ export const es = {
           id: 'consultas',
           name: 'Optimización de consultas',
           figure: '39 s → 5 s',
-          figureLabel: 'de respuesta, en el caso medido',
+          figureLabel: 'de respuesta',
           line: 'Una consulta masiva dejó de procesar todos los datos antes de responder.',
           body: 'La consulta procesaba todos los datos antes de entregar el primer resultado. Limité el alcance a lo que se pedía antes de consultar, creé índices para los cruces y filtros, y la respuesta sale paginada.',
           nodes: [

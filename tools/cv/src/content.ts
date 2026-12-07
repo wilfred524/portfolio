@@ -73,7 +73,7 @@ export const TEXT = {
       'rules-engine': [
         'Modelé los datos y traduje las reglas de negocio a un esquema de políticas en PostgreSQL: elegibilidad, embargos, límites de plazo y requisitos laborales y financieros por pagaduría. El área de negocio ajusta parámetros sin desplegar código.',
         'Implementé la evaluación completa: cálculo de capacidad de endeudamiento según la Ley 1527 (libranzas) y la Ley 50 para activos y pensionados, criterios de decisión, reglas especiales y reevaluación de solicitudes.',
-        'Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío, que creó un compañero.',
+        'Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío de solicitudes.',
       ],
       esignature: [
         'Construí desde cero el módulo de firma electrónica que sustituyó a uno legacy en desuso: un documento de 24 páginas que se llenaba a mano ahora se genera desde plantillas, una por producto.',
@@ -88,11 +88,10 @@ export const TEXT = {
         'Normalicé una tabla plana de 159 columnas en un modelo relacional: 137 columnas descartadas, cada una con su motivo, miles de códigos agrupados en un catálogo único con expresiones regulares, IA y revisión manual, y tres fuentes reunidas en una tabla. Análisis, modelo y scripts de migración propios.',
       ],
       'query-optimization': [
-        'Reduje de 39 a 5 segundos, en el caso medido, una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.',
+        'Reduje de 39 a 5 segundos una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.',
       ],
       'access-control': [
-        'Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes al esquema nuevo sin interrumpir la operación.',
-        'Implementé el MFA: código de un solo uso por correo ante un equipo nuevo, con confianza por usuario y equipo.',
+        'Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes sin interrumpir la operación. Implementé MFA por correo.',
       ],
       /* Antes era un solo bullet de 62 palabras con tres atenuaciones encadenadas: en la
          web eran bloques respirados, comprimidos aquí la densidad de disculpas se
@@ -100,23 +99,21 @@ export const TEXT = {
          que es la única evidencia de que el código pasó por code review— y se retiran
          las que justifican el contexto. */
       'layered-migration': [
-        'Participé en la primera etapa de la migración de una plataforma con seis años de código a una arquitectura por capas, y saqué por completo el SQL en crudo de los controladores.',
-        'Validé cada módulo antes del siguiente, con code review del líder técnico en cada entrega, durante tres meses.',
+        'Participé en la primera etapa de la migración de una plataforma con seis años de código a una arquitectura por capas: saqué el SQL en crudo de los controladores y validé cada módulo con code review del líder técnico, durante tres meses.',
       ],
       infrastructure: [
         'Aproveché la actualización del sistema operativo de la máquina virtual de GCP para dockerizar la aplicación, que se instalaba directamente sobre el sistema, y la desplegué en una instancia nueva con nginx como proxy inverso.',
-        'Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio.',
-        'Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis de seguridad con Snyk y Gitleaks.',
+        'Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio. Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis con Snyk y Gitleaks.',
       ],
       gestienda: [
-        'Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real.',
-        'Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS).',
-        'Diseñé el modo sin conexión: las operaciones se guardan en una cola local y se envían en orden al volver la red, sin duplicarse.',
-        'Aplico las migraciones en producción con respaldo previo y cada saldo verificado antes y después.',
+        'Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real y con modo sin conexión que envía las operaciones en orden al volver la red, sin duplicarlas.',
+        'Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS). Migraciones en producción con respaldo previo y saldos verificados.',
+      ],
+      'portfolio-agent': [
+        'Construí el agente de IA de mi portafolio: un backend en FastAPI sobre Vercel que responde con la API de DeepSeek desde un contexto en markdown y agenda llamadas en Google Calendar.',
       ],
       'cristal-lumired': [
-        'Convertí la planilla de Excel con que el cliente calculaba sus precios en un cotizador web. Extraje cada fórmula a datos, y el motor en Python reproduce las 898 celdas del original, contrastadas una a una con pruebas automáticas.',
-        'Diseñé la API en FastAPI, serverless en Vercel, para que devuelva solo el precio pedido sin exponer la lista. Desarrollo también el sitio de la empresa en Vue y Tailwind CSS, prerenderizado para los buscadores.',
+        'Desarrollo el sitio y el cotizador de una vidriería chilena: una API en FastAPI, serverless en Vercel, que calcula los precios a partir de la planilla del cliente sin exponer la lista, y el sitio en Vue y Tailwind CSS.',
       ],
     },
   },
@@ -144,7 +141,7 @@ export const TEXT = {
       'rules-engine': [
         'Modelled the data and translated business policy into a rules schema in PostgreSQL: eligibility, garnishments, term limits, and employment and financial requirements per payer. The business team now adjusts parameters without a deployment.',
         'Implemented the full evaluation logic: borrowing-capacity calculation under Law 1527 (payroll-deduction lending) and Law 50 for active employees and pensioners, decision criteria, special rules, and application re-evaluation.',
-        'Built the public application portal and the parameters module, with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Extended the submission REST API, which a colleague created.',
+        'Built the public application portal and the parameters module, with front-end and back-end validation, per-advisor traceability and reCAPTCHA Enterprise. Extended the application submission REST API.',
       ],
       esignature: [
         'Built the electronic signature module from scratch, replacing a disused legacy one: a 24-page document once filled in by hand is now generated from templates, one per product.',
@@ -159,30 +156,27 @@ export const TEXT = {
         'Normalised a flat 159-column table into a relational model: 137 columns discarded, each with its reason, thousands of codes grouped into a single catalogue with regular expressions, AI and manual review, and three sources merged into one table. Analysis, model and migration scripts are my own.',
       ],
       'query-optimization': [
-        'Cut a heavy query that processed all the data before responding from 39 to 5 seconds in the measured case: limited the scope before querying, added indexes for joins and filters and paginated the response.',
+        'Cut a heavy query that processed all the data before responding from 39 to 5 seconds: limited the scope before querying, added indexes for joins and filters and paginated the response.',
       ],
       'access-control': [
-        'Built the platform permission tree across 17 modules, with permissions down to the option and sub-process level, locked down every route, and migrated existing users and roles to the new schema without interrupting operations.',
-        'Implemented MFA: a one-time code by email on a new device, with trust per user and device.',
+        'Built the platform permission tree across 17 modules, with permissions down to the option and sub-process level, locked down every route, and migrated existing users and roles without interrupting operations. Implemented email-based MFA for new devices.',
       ],
       'layered-migration': [
-        'Took part in the first stage of migrating a platform with six years of code to a layered architecture, and removed raw SQL from controllers entirely.',
-        'Validated each module before the next, with code review by the tech lead on every delivery, over three months.',
+        'Took part in the first stage of migrating a platform with six years of code to a layered architecture: removed raw SQL from controllers and validated each module with code review by the tech lead, over three months.',
       ],
       infrastructure: [
         'Used an operating system upgrade on the GCP virtual machine to containerise the application, which had been installed directly on the system, and deployed it on a new instance with nginx as a reverse proxy.',
-        'Migrated in parallel: validated the new instance while the old one was still in production, configured DNS and issued certificates with Certbot until it ran fully over HTTPS, with no downtime.',
-        'Worked on the GitHub Actions workflows: deployment over SSH and security scanning with Snyk and Gitleaks.',
+        'Migrated in parallel: validated the new instance while the old one was still in production, configured DNS and issued certificates with Certbot until it ran fully over HTTPS, with no downtime. Worked on the GitHub Actions workflows: SSH deployment and scanning with Snyk and Gitleaks.',
       ],
       gestienda: [
-        'I build Gestienda, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client.',
-        'Moved the balance, credit limit and stock rules into PostgreSQL: a trigger computes the balance, the ledger is insert only and each business can only reach its own data (RLS).',
-        'Designed the offline mode: operations are saved in a local queue and sent in order when the network returns, without duplicates.',
-        'I apply production migrations with a prior backup and every balance checked before and after.',
+        'I build Gestienda, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client, with an offline mode that sends operations in order when the network returns, without duplicates.',
+        'Moved the balance, credit limit and stock rules into PostgreSQL: a trigger computes the balance, the ledger is insert only and each business can only reach its own data (RLS). Production migrations with a prior backup and verified balances.',
+      ],
+      'portfolio-agent': [
+        'Built the AI agent on my portfolio: a FastAPI backend on Vercel that answers with the DeepSeek API from a markdown context and books calls against real Google Calendar availability.',
       ],
       'cristal-lumired': [
-        'Turned the Excel workbook the client used to price their work into a web quoter. Extracted every formula into data, and the Python engine reproduces the 898 cells of the original, each one checked by automated tests.',
-        'Designed the FastAPI API, serverless on Vercel, to return only the requested price without exposing the list. I am also building the company website in Vue and Tailwind CSS, prerendered for search engines.',
+        'I build the website and quoter for a Chilean glass company: a FastAPI API, serverless on Vercel, that prices from the client\'s workbook without exposing the list, and the site in Vue and Tailwind CSS.',
       ],
     },
   },

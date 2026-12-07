@@ -146,18 +146,15 @@
         <div class="entry">
           <p class="entry-title">Gestienda <span class="stack">React, JavaScript, PostgreSQL, Supabase, PWA</span></p>
           <ul>
-            <li>Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real.</li>
-            <li>Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS).</li>
-            <li>Diseñé el modo sin conexión: las operaciones se guardan en una cola local y se envían en orden al volver la red, sin duplicarse.</li>
-            <li>Aplico las migraciones en producción con respaldo previo y cada saldo verificado antes y después.</li>
+            <li>Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real y con modo sin conexión que envía las operaciones en orden al volver la red, sin duplicarlas.</li>
+            <li>Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS). Migraciones en producción con respaldo previo y saldos verificados.</li>
           </ul>
         </div>
 
         <div class="entry">
-          <p class="entry-title">Sitio web y cotizador para una vidriería (en desarrollo) <span class="stack">Python, FastAPI, Vue.js, Tailwind CSS, Vercel</span></p>
+          <p class="entry-title">Sitio web y cotizador para una vidriería <span class="stack">Python, FastAPI, Vue.js, Tailwind CSS, Vercel</span></p>
           <ul>
-            <li>Convertí la planilla de Excel con que el cliente calculaba sus precios en un cotizador web. Extraje cada fórmula a datos, y el motor en Python reproduce las 898 celdas del original, contrastadas una a una con pruebas automáticas.</li>
-            <li>Diseñé la API en FastAPI, serverless en Vercel, para que devuelva solo el precio pedido sin exponer la lista. Desarrollo también el sitio de la empresa en Vue y Tailwind CSS, prerenderizado para los buscadores.</li>
+            <li>Desarrollo el sitio y el cotizador de una vidriería chilena: una API en FastAPI, serverless en Vercel, que calcula los precios a partir de la planilla del cliente sin exponer la lista, y el sitio en Vue y Tailwind CSS.</li>
           </ul>
         </div>
       </div>
@@ -174,7 +171,16 @@
           <ul>
             <li>Modelé los datos y traduje las reglas de negocio a un esquema de políticas en PostgreSQL: elegibilidad, embargos, límites de plazo y requisitos laborales y financieros por pagaduría. El área de negocio ajusta parámetros sin desplegar código.</li>
             <li>Implementé la evaluación completa: cálculo de capacidad de endeudamiento según la Ley 1527 (libranzas) y la Ley 50 para activos y pensionados, criterios de decisión, reglas especiales y reevaluación de solicitudes.</li>
-            <li>Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío, que creó un compañero.</li>
+            <li>Construí el portal público de solicitudes y el módulo de parámetros, con validación en front-end y back-end, trazabilidad por asesor y reCAPTCHA Enterprise. Amplié la API REST de envío de solicitudes.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <p class="entry-title">Firma electrónica con validación de identidad <span class="stack">Laravel, Vue.js, Python, TransUnion, AWS S3</span></p>
+          <ul>
+            <li>Construí desde cero el módulo de firma electrónica que sustituyó a uno legacy en desuso: un documento de 24 páginas que se llenaba a mano ahora se genera desde plantillas, una por producto.</li>
+            <li>Diseñé el flujo como una máquina de estados sobre las respuestas asíncronas del proveedor: el asesor aprueba un borrador, se validan los datos del cliente contra TransUnion y la identidad se verifica por OTP o KBA.</li>
+            <li>Integré la API REST del proveedor y el envío por correo del borrador y del firmado con Jobs de Laravel. Trámite de unos 20 minutos, con hash y respaldo en AWS S3.</li>
           </ul>
         </div>
 
@@ -194,58 +200,60 @@
         </div>
 
         <div class="entry">
-          <p class="entry-title">Optimización de consultas en producción <span class="stack">PostgreSQL, SQL, Laravel, Eloquent ORM</span></p>
+          <p class="entry-title">Infraestructura y despliegue <span class="stack">Docker, Linux, Nginx, GCP, Certbot, GitHub Actions</span></p>
           <ul>
-            <li>Reduje de 39 a 5 segundos, en el caso medido, una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <p class="entry-title">Firma electrónica con validación de identidad <span class="stack">Laravel, Vue.js, Python, TransUnion, AWS S3</span></p>
-          <ul>
-            <li>Construí desde cero el módulo de firma electrónica que sustituyó a uno legacy en desuso: un documento de 24 páginas que se llenaba a mano ahora se genera desde plantillas, una por producto.</li>
-            <li>Diseñé el flujo como una máquina de estados sobre las respuestas asíncronas del proveedor: el asesor aprueba un borrador, se validan los datos del cliente contra TransUnion y la identidad se verifica por OTP o KBA.</li>
-            <li>Integré la API REST del proveedor y el envío por correo del borrador y del firmado con Jobs de Laravel. Trámite de unos 20 minutos, con hash y respaldo en AWS S3.</li>
+            <li>Aproveché la actualización del sistema operativo de la máquina virtual de GCP para dockerizar la aplicación, que se instalaba directamente sobre el sistema, y la desplegué en una instancia nueva con nginx como proxy inverso.</li>
+            <li>Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio. Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis con Snyk y Gitleaks.</li>
           </ul>
         </div>
 
         <div class="entry">
           <p class="entry-title">Control de accesos y permisos <span class="stack">Spatie Permission, MFA, Laravel, PostgreSQL</span></p>
           <ul>
-            <li>Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes al esquema nuevo sin interrumpir la operación.</li>
-            <li>Implementé el MFA: código de un solo uso por correo ante un equipo nuevo, con confianza por usuario y equipo.</li>
+            <li>Construí el árbol de permisos de la plataforma sobre 17 módulos, con permisos a nivel de opción y de subproceso, blindé ruta a ruta y migré los usuarios y roles existentes sin interrumpir la operación. Implementé MFA por correo.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <p class="entry-title">Optimización de consultas en producción <span class="stack">PostgreSQL, SQL, Laravel, Eloquent ORM</span></p>
+          <ul>
+            <li>Reduje de 39 a 5 segundos una consulta masiva que procesaba todos los datos antes de responder: limité el alcance antes de consultar, creé índices para cruces y filtros y paginé la respuesta.</li>
           </ul>
         </div>
 
         <div class="entry">
           <p class="entry-title">Migración a arquitectura por capas <span class="stack">Arquitectura por capas, Laravel, PostgreSQL</span></p>
           <ul>
-            <li>Participé en la primera etapa de la migración de una plataforma con seis años de código a una arquitectura por capas, y saqué por completo el SQL en crudo de los controladores.</li>
-            <li>Validé cada módulo antes del siguiente, con code review del líder técnico en cada entrega, durante tres meses.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <p class="entry-title">Infraestructura y despliegue <span class="stack">Docker, Linux, Nginx, GCP, Certbot, GitHub Actions</span></p>
-          <ul>
-            <li>Aproveché la actualización del sistema operativo de la máquina virtual de GCP para dockerizar la aplicación, que se instalaba directamente sobre el sistema, y la desplegué en una instancia nueva con nginx como proxy inverso.</li>
-            <li>Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio.</li>
-            <li>Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis de seguridad con Snyk y Gitleaks.</li>
+            <li>Participé en la primera etapa de la migración de una plataforma con seis años de código a una arquitectura por capas: saqué el SQL en crudo de los controladores y validé cada módulo con code review del líder técnico, durante tres meses.</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <section>
+      <h2>Proyectos</h2>
+      
+      <div class="job">
+        
+        
+        <div class="entry">
+          <p class="entry-title">Agente de IA del portafolio <span class="note">Proyecto propio</span> <span class="stack">Python, FastAPI, API de DeepSeek, Google Calendar API, Vercel</span></p>
+          <ul>
+            <li>Construí el agente de IA de mi portafolio: un backend en FastAPI sobre Vercel que responde con la API de DeepSeek desde un contexto en markdown y agenda llamadas en Google Calendar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section>
       <h2>Habilidades técnicas</h2>
-      <p class="skill"><span class="skill-area">Backend</span> PHP, Laravel, Eloquent ORM, Laravel Queues, Composer, APIs REST, Python, FastAPI, Node.js, Arquitectura por capas</p>
+      <p class="skill"><span class="skill-area">Backend</span> PHP, Laravel, Eloquent ORM, Laravel Queues, APIs REST, Python, FastAPI, Node.js, Arquitectura por capas</p>
       <p class="skill"><span class="skill-area">Bases de datos</span> PostgreSQL, MySQL, SQL, Supabase, Modelado de datos y migraciones, Optimización de consultas e índices</p>
-      <p class="skill"><span class="skill-area">Seguridad y control de accesos</span> Spatie Laravel Permission, RBAC, MFA, Gestión de sesiones, Row Level Security (RLS), Snyk, Gitleaks, reCAPTCHA Enterprise</p>
-      <p class="skill"><span class="skill-area">Automatización e IA</span> Desarrollo asistido por IA, OpenAI API, API de DeepSeek, n8n, Webhooks</p>
-      <p class="skill"><span class="skill-area">Frontend</span> Vue.js 3, Inertia.js, Blade, Tailwind CSS, Vite</p>
-      <p class="skill"><span class="skill-area">Infraestructura y nube</span> Docker, Docker Compose, Linux, Bash, Nginx, Google Cloud (GCP), AWS, AWS S3, Vercel, Certbot</p>
-      <p class="skill"><span class="skill-area">Proceso</span> Git, GitHub, Pull requests, GitHub Actions, CI/CD, PHPUnit, Scrum, Metodologías ágiles</p>
+      <p class="skill"><span class="skill-area">Seguridad y control de accesos</span> Spatie Laravel Permission, RBAC, MFA, Row Level Security (RLS), Snyk, Gitleaks</p>
+      <p class="skill"><span class="skill-area">Automatización e IA</span> Desarrollo asistido por IA, Claude Code, Prompt engineering, OpenAI API, API de DeepSeek, Webhooks</p>
+      <p class="skill"><span class="skill-area">Frontend</span> Vue.js 3, Inertia.js, Tailwind CSS, Vite</p>
+      <p class="skill"><span class="skill-area">Infraestructura y nube</span> Docker, Linux, Nginx, Google Cloud (GCP), AWS S3, Vercel</p>
+      <p class="skill"><span class="skill-area">Proceso</span> Git, GitHub, GitHub Actions, CI/CD, PHPUnit, Scrum</p>
     </section>
 
     <section>

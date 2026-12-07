@@ -46,7 +46,6 @@ export const en = {
         'Laravel',
         'Eloquent ORM',
         'Laravel Queues',
-        'Composer',
         'REST APIs',
         'Python',
         'FastAPI',
@@ -71,39 +70,33 @@ export const en = {
         'Spatie Laravel Permission',
         'RBAC',
         'MFA',
-        'Session management',
         'Row Level Security (RLS)',
         'Snyk',
         'Gitleaks',
-        'reCAPTCHA Enterprise',
       ],
     },
     {
       area: 'Automation & AI',
-      items: ['AI-assisted development', 'OpenAI API', 'DeepSeek API', 'n8n', 'Webhooks'],
+      items: ['AI-assisted development', 'Claude Code', 'Prompt engineering', 'OpenAI API', 'DeepSeek API', 'Webhooks'],
     },
     {
       area: 'Frontend',
-      items: ['Vue.js 3', 'Inertia.js', 'Blade', 'Tailwind CSS', 'Vite'],
+      items: ['Vue.js 3', 'Inertia.js', 'Tailwind CSS', 'Vite'],
     },
     {
       area: 'Infrastructure and cloud',
       items: [
         'Docker',
-        'Docker Compose',
         'Linux',
-        'Bash',
         'Nginx',
         'Google Cloud (GCP)',
-        'AWS',
         'AWS S3',
         'Vercel',
-        'Certbot',
       ],
     },
     {
       area: 'Process',
-      items: ['Git', 'GitHub', 'Pull requests', 'GitHub Actions', 'CI/CD', 'PHPUnit', 'Scrum', 'Agile methodologies'],
+      items: ['Git', 'GitHub', 'GitHub Actions', 'CI/CD', 'PHPUnit', 'Scrum'],
     },
   ],
   employments: [
@@ -145,6 +138,25 @@ export const en = {
           tags: ['Laravel', 'Vue.js', 'Inertia.js', 'PostgreSQL'],
         },
         {
+          id: 'esignature',
+          title: 'Electronic signature with identity validation',
+          summary:
+            'A 24-page document that used to be filled in by hand, now generated from templates and signed once the customer identity checks out.',
+          metrics: [
+            { value: '24', label: 'pages previously by hand' },
+            { value: '20 min', label: 'full procedure' },
+          ],
+          body: {
+            problem:
+              'The previous module was disused and the document, 24 pages long, was filled in by hand. I built the module from scratch: it is now generated automatically from templates, with a different template per product.',
+            hard:
+              'The hard part is not signing, it is getting everything to line up before signing. An advisor approves a draft, customer data is validated against TransUnion, and identity is verified by OTP or KBA. I designed the flow as a state machine over the asynchronous responses from the provider REST API, so a long process always ends in a valid document, or in an error the user can act on.',
+            result:
+              'The provider returns the signed document with its hash, the transaction is fully traceable, and a copy is kept in S3. The whole procedure closes in about 20 minutes, against a manual fill-in of 24 pages.',
+          },
+          tags: ['Laravel', 'Vue.js', 'Python', 'TransUnion', 'AWS S3'],
+        },
+        {
           id: 'scoring',
           title: 'Monthly credit scoring process',
           summary:
@@ -174,64 +186,6 @@ export const en = {
           tags: ['PostgreSQL', 'SQL', 'Data modelling', 'Migrations'],
         },
         {
-          id: 'query-optimization',
-          title: 'Query optimisation in production',
-          summary:
-            'A heavy query that processed all the data before responding, fixed by limiting the scope before querying, with indexes and pagination.',
-          metrics: [{ value: '39 s → 5 s', label: 'in the measured case' }],
-          body: {
-            problem:
-              'A heavy query processed all the data before returning the first result, and under high volume the screen that depended on it was unusable exactly when there were most records to show.',
-            hard:
-              'I did not rewrite the whole query: I limited the scope to what was requested before querying, added indexes on the fields taking part in the joins and the filters, and paginated the response so the page stopped loading everything at once.',
-            result:
-              'In the measured case, response time dropped from 39 to 5 seconds.',
-          },
-          tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
-        },
-        {
-          id: 'esignature',
-          title: 'Electronic signature with identity validation',
-          summary:
-            'A 24-page document that used to be filled in by hand, now generated from templates and signed once the customer identity checks out.',
-          metrics: [
-            { value: '24', label: 'pages previously by hand' },
-            { value: '20 min', label: 'full procedure' },
-          ],
-          body: {
-            problem:
-              'The previous module was disused and the document, 24 pages long, was filled in by hand. I built the module from scratch: it is now generated automatically from templates, with a different template per product.',
-            hard:
-              'The hard part is not signing, it is getting everything to line up before signing. An advisor approves a draft, customer data is validated against TransUnion, and identity is verified by OTP or KBA. I designed the flow as a state machine over the asynchronous responses from the provider REST API, so a long process always ends in a valid document, or in an error the user can act on.',
-            result:
-              'The provider returns the signed document with its hash, the transaction is fully traceable, and a copy is kept in S3. The whole procedure closes in about 20 minutes, against a manual fill-in of 24 pages.',
-          },
-          tags: ['Laravel', 'Vue.js', 'Python', 'TransUnion', 'AWS S3'],
-        },
-        {
-          id: 'access-control',
-          title: 'Access control and permissions',
-          summary:
-            'A permission tree across 17 modules, down to the option and sub-process level, with existing users and roles migrated without stopping operations.',
-          metrics: [{ value: '17', label: 'modules covered' }],
-          brief:
-            'I built the platform permission tree across 17 modules, with permissions down to the option and sub-process level, locked down every route, and migrated existing users and roles to the new schema without interrupting operations. I also implemented MFA: signing in from a new device asks for a one-time code by email that expires in 15 minutes, and trust is remembered per user and device.',
-          tags: ['Spatie Permission', 'MFA', 'Laravel', 'PostgreSQL'],
-        },
-        {
-          id: 'layered-migration',
-          title: 'Migration to a layered architecture',
-          summary:
-            'First stage of migrating six years of code, module by module, until controllers held no raw SQL at all.',
-          metrics: [
-            { value: '6 years', label: 'of legacy code' },
-            { value: '3 months', label: 'of work' },
-          ],
-          brief:
-            'I took part in the first stage of migrating the platform, six years of code, to a layered architecture, verifying every change module by module before moving on and removing raw SQL queries from controllers entirely. Three months of work, reviewed by the tech lead at each step.',
-          tags: ['Layered architecture', 'Laravel', 'PostgreSQL'],
-        },
-        {
           id: 'infrastructure',
           title: 'Infrastructure and deployment',
           summary:
@@ -245,6 +199,45 @@ export const en = {
               'I ran the migration in parallel: I brought up and validated the new instance while the old one was still in production, configured the domain DNS and issued the certificates with Certbot until the application ran entirely over HTTPS. Zero downtime; the infrastructure lead shut down the old instance.',
           },
           tags: ['Docker', 'Linux', 'Nginx', 'GCP', 'Certbot', 'GitHub Actions'],
+        },
+        {
+          id: 'access-control',
+          title: 'Access control and permissions',
+          summary:
+            'A permission tree across 17 modules, down to the option and sub-process level, with existing users and roles migrated without stopping operations.',
+          metrics: [{ value: '17', label: 'modules covered' }],
+          brief:
+            'I built the platform permission tree across 17 modules, with permissions down to the option and sub-process level, locked down every route, and migrated existing users and roles to the new schema without interrupting operations. I also implemented MFA: signing in from a new device asks for a one-time code by email that expires in 15 minutes, and trust is remembered per user and device.',
+          tags: ['Spatie Permission', 'MFA', 'Laravel', 'PostgreSQL'],
+        },
+        {
+          id: 'query-optimization',
+          title: 'Query optimisation in production',
+          summary:
+            'A heavy query that processed all the data before responding, fixed by limiting the scope before querying, with indexes and pagination.',
+          metrics: [{ value: '39 s → 5 s', label: 'response time' }],
+          body: {
+            problem:
+              'A heavy query processed all the data before returning the first result, and under high volume the screen that depended on it was unusable exactly when there were most records to show.',
+            hard:
+              'I did not rewrite the whole query: I limited the scope to what was requested before querying, added indexes on the fields taking part in the joins and the filters, and paginated the response so the page stopped loading everything at once.',
+            result:
+              'Response time dropped from 39 to 5 seconds.',
+          },
+          tags: ['PostgreSQL', 'SQL', 'Laravel', 'Eloquent ORM'],
+        },
+        {
+          id: 'layered-migration',
+          title: 'Migration to a layered architecture',
+          summary:
+            'First stage of migrating six years of code, module by module, until controllers held no raw SQL at all.',
+          metrics: [
+            { value: '6 years', label: 'of legacy code' },
+            { value: '3 months', label: 'of work' },
+          ],
+          brief:
+            'I took part in the first stage of migrating the platform, six years of code, to a layered architecture, verifying every change module by module before moving on and removing raw SQL queries from controllers entirely. Three months of work, reviewed by the tech lead at each step.',
+          tags: ['Layered architecture', 'Laravel', 'PostgreSQL'],
         },
       ],
     },
@@ -272,7 +265,7 @@ export const en = {
         },
         {
           id: 'cristal-lumired',
-          title: 'Website and quoter for a glass shop (in progress)',
+          title: 'Website and quoter for a glass shop',
           role: 'Freelance project',
           period: 'Aug 2026 – Present',
           summary:
@@ -281,6 +274,19 @@ export const en = {
           brief:
             'I built the quoter for a Chilean glass shop from the price workbook the client maintained. I extracted it once to JSON, unfolding every formula until it was written over measurements and fixed costs, and the engine, in Python and FastAPI, reproduces the 898 cells Excel had computed. The landing page and quoter, in Vue and Tailwind, are designed to be public: they are prerendered and their API returns only the requested combination, because sending the grid would have handed the price list to anyone who opened the browser tools.',
           tags: ['Python', 'FastAPI', 'Vue.js', 'Tailwind CSS', 'Vercel'],
+        },
+      ],
+    },
+    {
+      category: 'Own projects',
+      items: [
+        {
+          id: 'portfolio-agent',
+          title: 'Portfolio AI agent',
+          role: 'Own project',
+          summary:
+            'An agent that answers questions about my work from a markdown context and books calls against real calendar availability.',
+          tags: ['Python', 'FastAPI', 'DeepSeek API', 'Google Calendar API', 'Vercel'],
         },
       ],
     },
@@ -480,7 +486,7 @@ export const en = {
           },
           {
             title: 'Delivery through an API',
-            body: 'The data reaches GAF already validated. A colleague created the submission API; I grew it with the model: I changed the payload, added parameters and adapted it every time the rules changed.',
+            body: 'The data reaches GAF already validated. I grew the submission API with the model: I changed the payload, added parameters and adapted it every time the rules changed.',
           },
           {
             title: 'The business team decides without a deploy',
@@ -528,7 +534,7 @@ export const en = {
           id: 'consultas',
           name: 'Query optimisation',
           figure: '39 s → 5 s',
-          figureLabel: 'response time, in the measured case',
+          figureLabel: 'response time',
           line: 'A heavy query stopped processing all the data before responding.',
           body: 'The query processed all the data before returning the first result. I limited the scope to what was requested before querying, created indexes for the joins and filters, and the response is paginated.',
           nodes: [
