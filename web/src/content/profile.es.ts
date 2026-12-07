@@ -25,7 +25,7 @@ export const es = {
       id: 'languages',
       label: 'Idiomas y certificaciones',
       value:
-        'Español nativo · Inglés B2 (EF SET) · Google Cloud Fundamentals y Claude Code · Preparando Google Cloud ACE',
+        'Español nativo · Inglés B2 (EF SET) · Claude Code: Software Engineering with Generative AI Agents (Vanderbilt University) · Google Cloud: Core Infrastructure y Essential Infrastructure Foundation · Prompt Engineering for Generative AI (IBM)',
     },
     {
       id: 'mode',

@@ -248,6 +248,62 @@ export const VARIANTS = {
       skillOrder: ['Databases', 'Backend', 'Infrastructure and cloud', 'Automation & AI', 'Process'],
     },
   },
+  /* Postulaciones concretas (dic 2026). Solo se nombra lo que ya está en profile.*.ts:
+     nada de Rust, TypeScript, NoSQL ni Clean Architecture mientras no se confirme. */
+  axiskey: {
+    es: {
+      headline: 'Desarrollador full stack | Python · FastAPI · PostgreSQL · Vue.js',
+      stackLine: 'Python · FastAPI · PostgreSQL · SQL · APIs REST · Vue.js · GitHub Actions',
+      summary: [
+        'Desarrollador con base en backend que trabaja de punta a punta: Python con FastAPI, PHP y Laravel sobre PostgreSQL, y Vue.js 3 con Vite en el frontend. Diseño APIs REST, optimizo SQL, integro servicios externos y despliego con Docker y CI/CD en GitHub Actions. Trabajo a diario con agentes de IA como Claude Code y verifico lo que producen. Experiencia de producción en una fintech de crédito y como freelance.',
+      ],
+      skillOrder: ['Backend', 'Bases de datos', 'Proceso', 'Automatización e IA', 'Frontend', 'Infraestructura y nube'],
+    },
+    en: {
+      headline: 'Full Stack Developer | Python · FastAPI · PostgreSQL · Vue.js',
+      stackLine: 'Python · FastAPI · PostgreSQL · SQL · REST APIs · Vue.js · GitHub Actions',
+      summary: [
+        'Backend-leaning developer who works end to end: Python with FastAPI, PHP and Laravel on PostgreSQL, and Vue.js 3 with Vite on the frontend. I design REST APIs, optimise SQL, integrate external services and ship with Docker and CI/CD on GitHub Actions. I work daily with AI coding agents such as Claude Code and verify what they produce. Production experience at a credit fintech and as a freelancer.',
+      ],
+      skillOrder: ['Backend', 'Databases', 'Process', 'Automation & AI', 'Frontend', 'Infrastructure and cloud'],
+    },
+  },
+  outbound: {
+    es: {
+      headline: 'Desarrollador con IA | Claude Code · Python · Supabase (PostgreSQL) · Automatización',
+      stackLine: 'Claude Code · Python · PostgreSQL · Supabase · APIs REST · Webhooks · Vercel',
+      summary: [
+        'Desarrollador que construye y despliega sistemas con Claude Code. En una fintech de crédito llevé a producción un motor de reglas en PostgreSQL, firma electrónica con validación de identidad y una tubería mensual en Python sobre 320.000 personas. Como freelance mantengo una aplicación en Supabase y Vercel con un cliente real. Verifico lo que produce la IA con pruebas y control de datos.',
+      ],
+      skillOrder: ['Automatización e IA', 'Backend', 'Bases de datos', 'Infraestructura y nube', 'Proceso'],
+    },
+    en: {
+      headline: 'AI Developer | Claude Code · Python · Supabase (Postgres) · Automation',
+      stackLine: 'Claude Code · Python · PostgreSQL · Supabase · REST APIs · Webhooks · Vercel',
+      summary: [
+        'Developer who builds and ships with Claude Code, from scope to production. At a credit fintech I took to production a PostgreSQL rules engine, an e-signature module with identity verification and a monthly Python pipeline over 320,000+ people. As a freelancer I maintain an app on Supabase and Vercel, in production with a real client. I verify what AI produces with tests and before-and-after data checks.',
+      ],
+      skillOrder: ['Automation & AI', 'Backend', 'Databases', 'Infrastructure and cloud', 'Process'],
+    },
+  },
+  masiv: {
+    es: {
+      headline: 'Desarrollador backend | PHP · Laravel · Python · PostgreSQL | Cloud y DevOps',
+      stackLine: 'APIs REST · PostgreSQL · Docker · Google Cloud · AWS · GitHub Actions · Vue.js',
+      summary: [
+        'Desarrollador backend en PHP, Laravel y Python, sobre PostgreSQL y MySQL, con práctica en cloud y DevOps. Trabajo en APIs REST, arquitectura por capas, integraciones con servicios externos y optimización de consultas, y despliego con Docker en Google Cloud y CI/CD en GitHub Actions. Migré una aplicación en producción a contenedores sin cortar el servicio. Experiencia de producción en una fintech de crédito y como freelance.',
+      ],
+      skillOrder: ['Backend', 'Infraestructura y nube', 'Bases de datos', 'Proceso', 'Frontend'],
+    },
+    en: {
+      headline: 'Backend Developer | PHP · Laravel · Python · PostgreSQL | Cloud & DevOps',
+      stackLine: 'REST APIs · PostgreSQL · Docker · Google Cloud · AWS · GitHub Actions · Vue.js',
+      summary: [
+        'Backend developer working with PHP, Laravel and Python on PostgreSQL and MySQL, with hands-on cloud infrastructure and DevOps. I work on REST APIs, layered architecture, integrations with external services, query optimisation and access control, and deploy with Docker on Google Cloud with CI/CD on GitHub Actions. I migrated a production application to containers on a new instance with no downtime. On the frontend I work with Vue.js 3. Production experience at a credit fintech and as a freelancer.',
+      ],
+      skillOrder: ['Backend', 'Infrastructure and cloud', 'Databases', 'Process', 'Frontend'],
+    },
+  },
 };
 
 export type VariantName = keyof typeof VARIANTS;
