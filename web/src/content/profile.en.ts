@@ -247,7 +247,7 @@ export const en = {
       items: [
         {
           id: 'gestienda',
-          title: 'Gestienda',
+          title: 'La Libreta (Gestienda)',
           role: 'Freelance project',
           period: 'Nov 2026 – Present',
           summary:

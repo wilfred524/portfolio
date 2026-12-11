@@ -106,7 +106,7 @@ export const TEXT = {
         'Migré en paralelo: validé la instancia nueva con la anterior aún en producción, configuré el DNS y emití los certificados con Certbot hasta operar solo sobre HTTPS, sin cortar el servicio. Trabajé en los workflows de GitHub Actions: despliegue por SSH y análisis con Snyk y Gitleaks.',
       ],
       gestienda: [
-        'Desarrollo Gestienda, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real y con modo sin conexión que envía las operaciones en orden al volver la red, sin duplicarlas.',
+        'Desarrollo La Libreta, una PWA en React y Supabase para pequeños comercios: ventas a crédito, cobros e inventario, en producción con un cliente real y con modo sin conexión que envía las operaciones en orden al volver la red, sin duplicarlas.',
         'Llevé las reglas de saldo, límite de crédito y stock a PostgreSQL: el saldo lo calcula un trigger, el libro de movimientos es de solo inserción y cada comercio accede solo a sus datos (RLS). Migraciones en producción con respaldo previo y saldos verificados.',
       ],
       'portfolio-agent': [
@@ -169,7 +169,7 @@ export const TEXT = {
         'Migrated in parallel: validated the new instance while the old one was still in production, configured DNS and issued certificates with Certbot until it ran fully over HTTPS, with no downtime. Worked on the GitHub Actions workflows: SSH deployment and scanning with Snyk and Gitleaks.',
       ],
       gestienda: [
-        'I build Gestienda, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client, with an offline mode that sends operations in order when the network returns, without duplicates.',
+        'I build La Libreta, a React and Supabase PWA for small businesses: credit sales, payments and inventory, in production with a real client, with an offline mode that sends operations in order when the network returns, without duplicates.',
         'Moved the balance, credit limit and stock rules into PostgreSQL: a trigger computes the balance, the ledger is insert only and each business can only reach its own data (RLS). Production migrations with a prior backup and verified balances.',
       ],
       'portfolio-agent': [
@@ -278,6 +278,24 @@ export const VARIANTS = {
         'Developer who builds and ships with Claude Code, from scope to production. At a credit fintech I took to production a PostgreSQL rules engine, an e-signature module with identity verification and a monthly Python pipeline over 320,000+ people. As a freelancer I maintain an app on Supabase and Vercel, in production with a real client. I verify what AI produces with tests and before-and-after data checks.',
       ],
       skillOrder: ['Automation & AI', 'Backend', 'Databases', 'Infrastructure and cloud', 'Process'],
+    },
+  },
+  spinning: {
+    es: {
+      headline: 'Automatización con IA y datos | Claude Code · Python · SQL · Integraciones',
+      stackLine: 'Claude Code · Python · SQL · PostgreSQL · APIs REST · Webhooks · Automatización',
+      summary: [
+        'Construyo automatizaciones y herramientas con IA a diario, con Claude Code, sobre los sistemas que ya usa una empresa. Llevé a producción el portal de solicitudes de crédito de una empresa de libranzas, que hoy usa el área de negocio para cambiar sus reglas sin depender de un desarrollador, y una tubería mensual en Python que procesa más de 320.000 personas. Trabajo con datos: limpieza, cruces y normalización de bases, como una tabla de 159 columnas convertida en un modelo ordenado.',
+      ],
+      skillOrder: ['Automatización e IA', 'Bases de datos', 'Backend', 'Infraestructura y nube', 'Proceso'],
+    },
+    en: {
+      headline: 'AI Automation and Data | Claude Code · Python · SQL · Integrations',
+      stackLine: 'Claude Code · Python · SQL · PostgreSQL · REST APIs · Webhooks · Automation',
+      summary: [
+        'I build automations and AI tools every day with Claude Code, on top of the systems a company already uses. I took to production the credit-application portal of a payroll-lending company, which the business team now uses to change its rules without a developer, and a monthly Python pipeline that processes over 320,000 people. I work with data: cleaning, cross-checking and normalising databases, such as a 159-column table turned into a clean model.',
+      ],
+      skillOrder: ['Automation & AI', 'Databases', 'Backend', 'Infrastructure and cloud', 'Process'],
     },
   },
   masiv: {
